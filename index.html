@@ -4,25 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="สื่อการเรียนรู้คณิตศาสตร์เพิ่มเติม เรื่อง โจทย์ปัญหาค่าสูงสุดและค่าต่ำสุด - OptiMath Quiz Game">
-    <!-- Chosen Palette: Indigo & Warm Amber Academic Palette -->
-    <!-- Application Structure Plan: STAD-compatible interactive learning digital application for Optimization Problems in Calculus. Features three main entry modes (Learn, Group Quiz, Solo Quiz), dynamic mathematical variable input [N], MathJax formula rendering, step-by-step solutions, and responsive Tailwind layout. -->
-    <!-- Visualization & Content Choices: Interactive dynamic math cards, HTML/CSS geometry visual diagrams, MathJax LaTeX equations, interactive automated checking with custom JS solver algorithms. -->
-    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
-    <title>โจทย์ปัญหาค่าสูงสุดและค่าต่ำสุด - OptiMath Interactive Quiz</title>
-    
+    <meta name="description" content="สื่อการเรียนรู้คณิตศาสตร์เพิ่มเติม เรื่องโจทย์ปัญหาค่าสูงสุดและค่าต่ำสุด สำหรับนักเรียนชั้นมัธยมศึกษาปีที่ 6">
+    <title>โจทย์ปัญหาค่าสูงสุดและค่าต่ำสุด - Mathematics Quiz</title>
+
     <!-- Favicon -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
-    
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Prompt & Sarabun for Thai academic reading -->
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
+    <!-- Google Fonts: Prompt for Thai text -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- MathJax for LaTeX Rendering -->
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
@@ -34,8 +32,8 @@
         }
 
         body {
-            font-family: 'Prompt', 'Sarabun', sans-serif;
-            background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #faf5ff 100%);
+            font-family: 'Prompt', sans-serif;
+            background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 100%);
             min-height: 100vh;
         }
 
@@ -50,7 +48,7 @@
         }
 
         ::-webkit-scrollbar-track {
-            background: #f1f5f9;
+            background: #f1f1f1;
         }
 
         ::-webkit-scrollbar-thumb {
@@ -64,7 +62,7 @@
 
         /* Animations */
         .fade-in {
-            animation: fadeIn 0.4s ease-in-out;
+            animation: fadeIn 0.5s ease-in-out;
         }
 
         @keyframes fadeIn {
@@ -88,25 +86,40 @@
         }
 
         @keyframes celebrate {
-            0%, 100% {
+
+            0%,
+            100% {
                 transform: scale(1) rotate(0deg);
             }
+
             25% {
-                transform: scale(1.05) rotate(-3deg);
+                transform: scale(1.1) rotate(-5deg);
             }
+
             75% {
-                transform: scale(1.05) rotate(3deg);
+                transform: scale(1.1) rotate(5deg);
             }
         }
 
         @keyframes shake {
-            0%, 100% {
+
+            0%,
+            100% {
                 transform: translateX(0);
             }
-            10%, 30%, 50%, 70%, 90% {
+
+            10%,
+            30%,
+            50%,
+            70%,
+            90% {
                 transform: translateX(-5px);
             }
-            20%, 40%, 60%, 80% {
+
+            20%,
+            40%,
+            60%,
+            80% {
                 transform: translateX(5px);
             }
         }
@@ -116,12 +129,15 @@
                 transform: scale(0.3);
                 opacity: 0;
             }
+
             50% {
-                transform: scale(1.03);
+                transform: scale(1.05);
             }
+
             70% {
-                transform: scale(0.97);
+                transform: scale(0.9);
             }
+
             100% {
                 transform: scale(1);
                 opacity: 1;
@@ -140,12 +156,12 @@
 
         .btn-hitech {
             transition: all 0.3s ease;
-            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.15), 0 2px 4px -1px rgba(79, 70, 229, 0.08);
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2), 0 2px 4px -1px rgba(79, 70, 229, 0.1);
         }
 
         .btn-hitech:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.25), 0 4px 6px -2px rgba(79, 70, 229, 0.1);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3), 0 4px 6px -2px rgba(79, 70, 229, 0.1);
         }
 
         .btn-hitech:active {
@@ -155,7 +171,7 @@
         .glass-panel {
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(226, 232, 240, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.5);
         }
 
         /* MathJax Adjustments - Responsive */
@@ -180,6 +196,7 @@
 
         /* Touch-friendly buttons on mobile */
         @media (max-width: 640px) {
+
             button,
             .btn-hitech {
                 min-height: 44px;
@@ -190,15 +207,15 @@
         *:focus-visible {
             outline: 3px solid #6366f1;
             outline-offset: 2px;
-            border-radius: 6px;
+            border-radius: 4px;
         }
 
         #examples-container .mathjax-loading mjx-container {
             display: block !important;
-            margin: 0.8em auto !important;
+            margin: 1em auto !important;
             text-align: center;
             max-width: 100%;
-            overflow-x: auto;
+            overflow-x: visible;
         }
 
         /* Hamburger Menu Transition */
@@ -219,41 +236,33 @@
 <body class="text-slate-800 overflow-x-hidden">
 
     <!-- Navbar -->
-    <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-indigo-100">
+    <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
                 <!-- Logo & Brand -->
                 <div class="flex items-center cursor-pointer" onclick="showSection('home')">
-                    <div class="bg-indigo-600 text-white p-2 rounded-xl mr-3 shadow-md">
-                        <i class="fa-solid fa-calculator text-xl sm:text-2xl"></i>
-                    </div>
+                    <i class="fa-solid fa-chart-line text-indigo-600 text-2xl sm:text-3xl mr-2"></i>
                     <div class="flex flex-col sm:flex-row sm:items-center sm:gap-2 leading-tight">
-                        <span class="font-bold text-base sm:text-lg md:text-xl text-slate-900 tracking-wide">OptiMath M.6</span>
+                        <span
+                            class="font-bold text-sm sm:text-lg md:text-xl text-slate-900 tracking-wide">นวัตกรรมการเรียนรู้คณิตศาสตร์</span>
                         <span class="hidden sm:inline text-slate-300">|</span>
-                        <span class="text-xs sm:text-base md:text-lg text-indigo-600 font-medium">โจทย์ปัญหาค่าสูงสุดและค่าต่ำสุด</span>
+                        <span
+                            class="text-xs sm:text-base md:text-lg text-indigo-600 font-medium">ค่าสูงสุดและค่าต่ำสุด</span>
                     </div>
                 </div>
 
                 <!-- Desktop Menu -->
-                <div class="hidden sm:flex items-center space-x-3">
+                <div class="hidden sm:flex items-center space-x-4">
                     <button onclick="showSection('home')"
-                        class="text-slate-600 hover:text-indigo-600 transition px-3 py-2 rounded-lg text-sm font-medium hover:bg-indigo-50">
+                        class="text-slate-500 hover:text-indigo-600 transition px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-50">
                         <i class="fa-solid fa-house mr-1"></i> หน้าแรก
-                    </button>
-                    <button onclick="showSection('learn')"
-                        class="text-slate-600 hover:text-indigo-600 transition px-3 py-2 rounded-lg text-sm font-medium hover:bg-indigo-50">
-                        <i class="fa-solid fa-book-open mr-1"></i> เรียนรู้เนื้อหา
-                    </button>
-                    <button onclick="setupGroupQuiz()"
-                        class="bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition px-3.5 py-2 rounded-lg text-sm font-semibold">
-                        <i class="fa-solid fa-users mr-1"></i> ทดสอบแบบกลุ่ม
                     </button>
                 </div>
 
                 <!-- Mobile Hamburger Button -->
                 <div class="flex sm:hidden">
                     <button onclick="toggleMobileMenu()"
-                        class="text-slate-600 hover:text-indigo-600 focus:outline-none p-2" aria-label="เมนูหลัก">
+                        class="text-slate-500 hover:text-indigo-600 focus:outline-none p-2" aria-label="เมนูหลัก">
                         <i class="fa-solid fa-bars text-2xl"></i>
                     </button>
                 </div>
@@ -261,37 +270,25 @@
         </div>
 
         <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="bg-white border-t border-slate-100 sm:hidden shadow-lg">
+        <div id="mobile-menu" class="bg-white border-t border-slate-100 sm:hidden">
             <div class="px-4 py-3 space-y-3">
                 <button onclick="showSection('home'); toggleMobileMenu()"
-                    class="block w-full text-left text-slate-700 hover:text-indigo-600 font-medium py-2 border-b border-slate-100">
-                    <i class="fa-solid fa-house mr-2 text-indigo-500"></i> หน้าแรก
+                    class="block w-full text-left text-slate-600 hover:text-indigo-600 font-medium py-2 border-b border-slate-50">
+                    <i class="fa-solid fa-house mr-2 text-indigo-500"></i> กลับหน้าแรก
                 </button>
-                <button onclick="showSection('learn'); toggleMobileMenu()"
-                    class="block w-full text-left text-slate-700 hover:text-indigo-600 font-medium py-2 border-b border-slate-100">
-                    <i class="fa-solid fa-book-open mr-2 text-indigo-500"></i> เรียนรู้เนื้อหา
-                </button>
-                <button onclick="setupGroupQuiz(); toggleMobileMenu()"
-                    class="block w-full text-left text-indigo-700 hover:text-indigo-900 font-medium py-2 border-b border-slate-100">
-                    <i class="fa-solid fa-users mr-2 text-indigo-500"></i> ทดสอบแบบกลุ่ม (Group Quiz)
-                </button>
-                <button onclick="setupSoloQuiz(); toggleMobileMenu()"
-                    class="block w-full text-left text-sky-700 hover:text-sky-900 font-medium py-2">
-                    <i class="fa-solid fa-user-graduate mr-2 text-sky-500"></i> ทดสอบแบบเดี่ยว (Solo Quiz)
-                </button>
-                
+
                 <!-- Info Section inside Hamburger for Mobile -->
-                <div class="pt-2 text-xs text-slate-500 space-y-1.5 border-t border-slate-100">
+                <div class="pt-2 text-xs text-slate-500 space-y-2">
                     <div class="flex items-center">
                         <i class="fa-solid fa-book text-indigo-400 w-5"></i>
-                        <span>วิชาคณิตศาสตร์เพิ่มเติม (ค33201)</span>
+                        <span>รายวิชา คณิตศาสตร์เพิ่มเติม (ค33201)</span>
                     </div>
                     <div class="flex items-center">
                         <i class="fa-solid fa-school text-purple-400 w-5"></i>
                         <span>โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ</span>
                     </div>
                     <div class="flex items-center">
-                        <i class="fa-solid fa-chalkboard-user text-amber-500 w-5"></i>
+                        <i class="fa-solid fa-chalkboard-user text-indigo-400 w-5"></i>
                         <span>ครูผู้สอน: นางอำภา ธนะปาน</span>
                     </div>
                 </div>
@@ -300,25 +297,23 @@
     </nav>
 
     <!-- Header Info (Desktop/Tablet Only) -->
-    <div class="hidden sm:block bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 text-white border-b border-indigo-700 shadow-inner">
-        <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-2.5">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-center sm:text-left text-xs sm:text-sm">
-                <div class="flex items-center gap-2">
-                    <span class="bg-indigo-700 px-2.5 py-0.5 rounded text-indigo-100 font-semibold">คณิตศาสตร์เพิ่มเติม</span>
-                    <span class="text-indigo-300">|</span>
-                    <span class="font-mono text-indigo-200">รหัสวิชา ค33201</span>
-                    <span class="text-indigo-300">|</span>
-                    <span class="text-indigo-100">ชั้นมัธยมศึกษาปีที่ 6</span>
+    <div class="hidden sm:block bg-gradient-to-r from-indigo-50 to-purple-50 border-b border-indigo-100">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-2 sm:py-3">
+            <div
+                class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2 text-center sm:text-left">
+                <div class="text-xs sm:text-sm text-slate-600">
+                    <i class="fa-solid fa-book text-indigo-600 mr-1"></i>
+                    <span class="font-medium">รายวิชา คณิตศาสตร์เพิ่มเติม</span>
+                    <span class="mx-1 sm:mx-2 text-slate-400">|</span>
+                    <span class="font-mono">รหัสวิชา ค33201</span>
                 </div>
-                <div class="flex items-center gap-4 text-indigo-200">
-                    <div>
-                        <i class="fa-solid fa-school text-amber-400 mr-1.5"></i>
-                        <span>โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ</span>
-                    </div>
-                    <div>
-                        <i class="fa-solid fa-chalkboard-user text-amber-400 mr-1.5"></i>
-                        <span class="font-medium text-white">ครูผู้สอน:</span> <span>นางอำภา ธนะปาน</span>
-                    </div>
+                <div class="text-xs sm:text-sm text-slate-600">
+                    <i class="fa-solid fa-school text-purple-600 mr-1"></i>
+                    <span>โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ</span>
+                </div>
+                <div class="text-xs sm:text-sm text-slate-600">
+                    <i class="fa-solid fa-chalkboard-user text-indigo-600 mr-1"></i>
+                    <span class="font-medium">ครูผู้สอน:</span> <span>นางอำภา ธนะปาน</span>
                 </div>
             </div>
         </div>
@@ -328,57 +323,58 @@
     <main class="max-w-6xl mx-auto p-3 sm:p-4 md:p-6 mb-6 sm:mb-10">
 
         <!-- SECTION: HOME -->
-        <section id="home" class="fade-in min-h-[70vh] sm:min-h-[75vh] flex flex-col items-center justify-center text-center py-4 sm:py-6">
-            <div class="bg-white rounded-2xl sm:rounded-3xl shadow-xl p-6 sm:p-8 md:p-10 lg:p-14 relative overflow-hidden max-w-4xl w-full border border-indigo-100">
-                <div class="absolute top-0 left-0 w-full h-3 bg-gradient-to-r from-indigo-500 via-purple-500 to-amber-500"></div>
+        <section id="home"
+            class="fade-in min-h-[70vh] sm:min-h-[80vh] flex flex-col items-center justify-center text-center py-4 sm:py-6">
+            <div
+                class="bg-white rounded-2xl sm:rounded-3xl shadow-xl p-6 sm:p-8 md:p-10 lg:p-16 relative overflow-hidden max-w-4xl w-full border border-indigo-100">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-indigo-400 to-purple-600"></div>
 
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs sm:text-sm font-semibold mb-4 border border-indigo-100">
-                    <i class="fa-solid fa-sparkles text-amber-500"></i> Active Learning & STAD Collaborative Platform
-                </div>
-
-                <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-3 sm:mb-4 px-2 leading-tight">
+                <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-800 mb-3 sm:mb-4 px-2">
                     โจทย์ปัญหาค่าสูงสุดและค่าต่ำสุด
                 </h1>
-                <p class="text-base sm:text-lg text-slate-600 mb-6 sm:mb-8 md:mb-10 px-2 max-w-2xl mx-auto leading-relaxed">
-                    การประยุกต์ใช้อนุพันธ์ของฟังก์ชัน (Calculus Optimization Problems) เพื่อแก้ไขปัญหาในชีวิตจริง เศรษฐศาสตร์ และเรขาคณิต
+                <p class="text-base sm:text-lg text-slate-500 mb-6 sm:mb-8 md:mb-10 px-2">
+                    Max–Min Problem Solving with Calculus
                 </p>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6 mb-8 sm:mb-10">
+                <div
+                    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6 mb-8 sm:mb-10 md:mb-12">
+
                     <button onclick="showSection('learn')"
-                        class="btn-hitech bg-white border-2 border-indigo-100 p-5 sm:p-6 rounded-2xl flex flex-col items-center hover:border-indigo-500 hover:bg-indigo-50/50 active:scale-95 group focus:ring-2 focus:ring-indigo-500 focus:outline-none">
-                        <div class="bg-indigo-100 text-indigo-600 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-600 group-hover:text-white group-hover:scale-110 transition-all duration-300 shadow-sm">
+                        class="btn-hitech bg-white border-2 border-indigo-100 p-4 sm:p-5 md:p-6 rounded-xl sm:rounded-2xl flex flex-col items-center hover:border-indigo-500 hover:bg-indigo-50 active:scale-95 group focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        <div
+                            class="bg-indigo-100 text-indigo-600 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center text-xl sm:text-2xl mb-3 sm:mb-4 group-hover:bg-indigo-600 group-hover:text-white group-hover:scale-110 transition-all duration-300">
                             <i class="fa-solid fa-book-open"></i>
                         </div>
-                        <h3 class="font-bold text-base sm:text-lg text-slate-800">เรียนรู้เนื้อหา</h3>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-snug">สรุปแนวคิด ทฤษฎีบท และตัวอย่างโจทย์ 6 รูปแบบ</p>
+                        <h3 class="font-semibold text-base sm:text-lg text-slate-700">เรียนรู้เนื้อหา</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1 sm:mt-2">แนวคิด สูตร และตัวอย่างโจทย์</p>
                     </button>
 
                     <button onclick="setupGroupQuiz()"
-                        class="btn-hitech bg-white border-2 border-purple-100 p-5 sm:p-6 rounded-2xl flex flex-col items-center hover:border-purple-500 hover:bg-purple-50/50 active:scale-95 group focus:ring-2 focus:ring-purple-500 focus:outline-none">
-                        <div class="bg-purple-100 text-purple-600 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center text-2xl mb-4 group-hover:bg-purple-600 group-hover:text-white group-hover:scale-110 transition-all duration-300 shadow-sm">
+                        class="btn-hitech bg-white border-2 border-indigo-100 p-4 sm:p-5 md:p-6 rounded-xl sm:rounded-2xl flex flex-col items-center hover:border-purple-500 hover:bg-purple-50 active:scale-95 group focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                        <div
+                            class="bg-purple-100 text-purple-600 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center text-xl sm:text-2xl mb-3 sm:mb-4 group-hover:bg-purple-600 group-hover:text-white group-hover:scale-110 transition-all duration-300">
                             <i class="fa-solid fa-users"></i>
                         </div>
-                        <h3 class="font-bold text-base sm:text-lg text-slate-800">ทดสอบแบบกลุ่ม</h3>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-snug">STAD Phase 2: ทำงานร่วมกันในทีม คละความสามารถ</p>
+                        <h3 class="font-semibold text-base sm:text-lg text-slate-700">ทดสอบแบบกลุ่ม</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1 sm:mt-2">พิชิตโจทย์ 4 ภารกิจร่วมกัน</p>
                     </button>
 
                     <button onclick="setupSoloQuiz()"
-                        class="btn-hitech bg-white border-2 border-sky-100 p-5 sm:p-6 rounded-2xl flex flex-col items-center hover:border-sky-500 hover:bg-sky-50/50 active:scale-95 group sm:col-span-2 lg:col-span-1 focus:ring-2 focus:ring-sky-500 focus:outline-none">
-                        <div class="bg-sky-100 text-sky-600 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center text-2xl mb-4 group-hover:bg-sky-600 group-hover:text-white group-hover:scale-110 transition-all duration-300 shadow-sm">
+                        class="btn-hitech bg-white border-2 border-indigo-100 p-4 sm:p-5 md:p-6 rounded-xl sm:rounded-2xl flex flex-col items-center hover:border-sky-500 hover:bg-sky-50 active:scale-95 group sm:col-span-2 lg:col-span-1 focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                        <div
+                            class="bg-sky-100 text-sky-600 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center text-xl sm:text-2xl mb-3 sm:mb-4 group-hover:bg-sky-600 group-hover:text-white group-hover:scale-110 transition-all duration-300">
                             <i class="fa-solid fa-user-graduate"></i>
                         </div>
-                        <h3 class="font-bold text-base sm:text-lg text-slate-800">ทดสอบแบบเดี่ยว</h3>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-snug">STAD Phase 3: สอบย่อยรายบุคคล (สุ่มโจทย์เฉพาะเลขที่)</p>
+                        <h3 class="font-semibold text-base sm:text-lg text-slate-700">ทดสอบแบบเดี่ยว</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1 sm:mt-2">ท้าทายความเข้าใจของตนเอง</p>
                     </button>
                 </div>
 
-                <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
-                    <div>
-                        <i class="fa-solid fa-school text-indigo-500 mr-1"></i> โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์สมเด็จพระเจ้าภคินีเธอ เจ้าฟ้าเพชรรัตนราชสุดา สิริโสภาพัณณวดี
-                    </div>
-                    <div>
-                        <i class="fa-solid fa-pen-nib text-indigo-500 mr-1"></i> ออกแบบโดย: <span class="text-indigo-700 font-semibold">นางอำภา ธนะปาน</span>
-                    </div>
+                <div class="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-slate-100">
+                    <p class="text-slate-500 text-xs sm:text-sm font-light px-2">
+                        <i class="fa-solid fa-code mr-1"></i> สื่อการเรียนรู้สำหรับชั้นมัธยมศึกษาปีที่ 6:
+                        <span class="text-indigo-600 font-medium">คณิตศาสตร์เพิ่มเติม</span>
+                    </p>
                 </div>
             </div>
         </section>
@@ -390,101 +386,88 @@
                     class="bg-white p-2 sm:p-2.5 rounded-full shadow hover:bg-slate-50 text-slate-600 text-sm sm:text-base focus:ring-2 focus:ring-indigo-500">
                     <i class="fa-solid fa-arrow-left"></i>
                 </button>
-                <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-900">บทเรียน: การหาค่าสูงสุดและค่าต่ำสุดด้วยอนุพันธ์</h2>
+                <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-800">
+                    บทเรียน: โจทย์ปัญหาค่าสูงสุดและค่าต่ำสุด
+                </h2>
             </div>
 
             <!-- Concept Card -->
-            <div class="glass-panel p-5 sm:p-6 rounded-2xl shadow-sm mb-6 border-l-4 border-indigo-600">
-                <h3 class="text-lg sm:text-xl font-bold text-indigo-900 mb-3 flex items-center">
-                    <i class="fa-solid fa-lightbulb text-amber-500 mr-2.5"></i>ขั้นตอนการแก้โจทย์ปัญหา Optimization (4 ขั้นตอนหลัก)
+            <div
+                class="glass-panel p-4 sm:p-5 md:p-6 rounded-xl sm:rounded-2xl shadow-sm mb-4 sm:mb-6 border-l-4 border-indigo-500">
+                <h3 class="text-lg sm:text-xl font-bold text-indigo-700 mb-2">
+                    <i class="fa-solid fa-lightbulb mr-2"></i>หลักการสำคัญ
                 </h3>
-                
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-3 my-4">
-                    <div class="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-100">
-                        <div class="font-bold text-xs text-indigo-600 uppercase tracking-wider mb-1">ขั้นตอนที่ 1</div>
-                        <div class="font-semibold text-sm text-slate-800">กำหนดตัวแปร</div>
-                        <p class="text-xs text-slate-600 mt-1">กำหนดตัวแปรแทนสิ่งที่โจทย์ต้องการหาค่าสูงสุด/ต่ำสุด และตัวแปรอิสระ</p>
-                    </div>
-                    <div class="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-100">
-                        <div class="font-bold text-xs text-indigo-600 uppercase tracking-wider mb-1">ขั้นตอนที่ 2</div>
-                        <div class="font-semibold text-sm text-slate-800">สร้างฟังก์ชันเป้าหมาย</div>
-                        <p class="text-xs text-slate-600 mt-1">เขียนฟังก์ชัน $f(x)$ ให้อยู่ในรูปของตัวแปรอิสระเพียงตัวเดียว</p>
-                    </div>
-                    <div class="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-100">
-                        <div class="font-bold text-xs text-indigo-600 uppercase tracking-wider mb-1">ขั้นตอนที่ 3</div>
-                        <div class="font-semibold text-sm text-slate-800">หาจุดวิกฤต $f'(x)=0$</div>
-                        <p class="text-xs text-slate-600 mt-1">หาอนุพันธ์อันดับหนึ่ง $f'(x) = 0$ เพื่อหาค่าตัวแปร $x$ ที่เป็นจุดวิกฤต</p>
-                    </div>
-                    <div class="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-100">
-                        <div class="font-bold text-xs text-indigo-600 uppercase tracking-wider mb-1">ขั้นตอนที่ 4</div>
-                        <div class="font-semibold text-sm text-slate-800">ตรวจสอบคำตอบ</div>
-                        <p class="text-xs text-slate-600 mt-1">ตรวจสอบด้วย $f''(x)$ ($<0$ สูงสุด, $>0$ ต่ำสุด) แล้วสรุปคำตอบ</p>
-                    </div>
+
+                <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                    โจทย์ปัญหาค่าสูงสุดและค่าต่ำสุด คือการนำอนุพันธ์มาใช้เพื่อหาค่าที่เหมาะสมที่สุดของปริมาณที่โจทย์กำหนด
+                    เช่น พื้นที่มากที่สุด ต้นทุนต่ำที่สุด กำไรสูงที่สุด หรือระยะทางน้อยที่สุด
+                    โดยหัวใจสำคัญคือ <b>การสร้างฟังก์ชันเป้าหมายให้ถูกต้อง</b>
+                    แล้วหาจุดวิกฤตจากอนุพันธ์ จากนั้นตรวจสอบว่าจุดดังกล่าวให้ค่าสูงสุดหรือค่าต่ำสุดจริง
+                </p>
+
+                <div class="text-center my-3 sm:my-4 text-lg sm:text-xl overflow-x-hidden">
+                    $$ f'(x)=0 \quad \text{เพื่อหาจุดวิกฤต} $$
+                    $$ f''(x)>0 \Rightarrow \text{ค่าต่ำสุด}, \qquad
+                    f''(x)<0 \Rightarrow \text{ค่าสูงสุด} $$
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mt-4">
-                    <div class="bg-amber-50 p-4 rounded-xl border border-amber-200">
-                        <div class="font-bold text-sm text-amber-900 flex items-center">
-                            <i class="fa-solid fa-bullseye text-amber-600 mr-2"></i>เงื่อนไขจุดวิกฤต (Critical Point)
-                        </div>
-                        <div class="text-center my-2 font-bold text-sm text-slate-800 overflow-x-auto">
-                            $$ f'(c) = 0 \quad \text{หรือ} \quad f'(c) \text{ หาค่าไม่ได้} $$
-                        </div>
-                    </div>
-                    
-                    <div class="bg-purple-50 p-4 rounded-xl border border-purple-200">
-                        <div class="font-bold text-sm text-purple-900 flex items-center">
-                            <i class="fa-solid fa-chart-line text-purple-600 mr-2"></i>การทดสอบด้วยอนุพันธ์อันดับสอง
-                        </div>
-                        <div class="text-center my-2 font-bold text-xs sm:text-sm text-slate-800 overflow-x-auto">
-                            $$ f''(c) < 0 \Rightarrow \text{ค่าสูงสุดสัมพัทธ์} $$
-                            $$ f''(c) > 0 \Rightarrow \text{ค่าต่ำสุดสัมพัทธ์} $$
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mt-3 sm:mt-4">
+                    <div class="bg-indigo-50 p-3 sm:p-4 rounded-lg sm:rounded-xl border border-indigo-100">
+                        <div class="font-bold text-sm sm:text-base text-indigo-600">ขั้นที่ 1: กำหนดตัวแปร</div>
+                        <div class="text-xs sm:text-sm text-slate-600">ระบุสิ่งที่ต้องการหาและเงื่อนไขของโจทย์</div>
+                        <div class="text-center mt-2 font-bold text-sm sm:text-base overflow-x-hidden">
+                            $$ x=\text{ตัวแปรที่ต้องการ} $$
                         </div>
                     </div>
 
-                    <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200 sm:col-span-2 lg:col-span-1">
-                        <div class="font-bold text-sm text-emerald-900 flex items-center">
-                            <i class="fa-solid fa-sack-dollar text-emerald-600 mr-2"></i>ฟังก์ชันกำไรสูงสุด (Profit)
+                    <div class="bg-emerald-50 p-3 sm:p-4 rounded-lg sm:rounded-xl border border-emerald-100">
+                        <div class="font-bold text-sm sm:text-base text-emerald-600">ขั้นที่ 2: สร้างฟังก์ชัน</div>
+                        <div class="text-xs sm:text-sm text-slate-600">สร้างฟังก์ชันเป้าหมายให้อยู่ในรูปตัวแปรเดียว</div>
+                        <div class="text-center mt-2 font-bold text-sm sm:text-base overflow-x-hidden">
+                            $$ y=f(x) $$
                         </div>
-                        <div class="text-center my-2 font-bold text-xs sm:text-sm text-slate-800 overflow-x-auto">
-                            $$ P(x) = R(x) - C(x) $$
-                            $$ P'(x) = 0 \Rightarrow R'(x) = C'(x) $$
+                    </div>
+
+                    <div
+                        class="bg-purple-50 p-3 sm:p-4 rounded-lg sm:rounded-xl border border-purple-100 sm:col-span-2 lg:col-span-1">
+                        <div class="font-bold text-sm sm:text-base text-purple-600">ขั้นที่ 3: ตรวจสอบ</div>
+                        <div class="text-xs sm:text-sm text-slate-600">ตรวจชนิดของจุดวิกฤตและตีความตามบริบท</div>
+                        <div class="text-center mt-2 font-bold text-sm sm:text-base overflow-x-hidden">
+                            $$ f'(x)=0,\quad f''(x)\gtreqless 0 $$
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Examples Header -->
+            <!-- Examples -->
             <div class="space-y-4 sm:space-y-6">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-base sm:text-lg font-bold text-slate-800 ml-1">
-                        <i class="fa-solid fa-shapes text-indigo-600 mr-2"></i>ตัวอย่างโจทย์ปัญหาและวิธีคิดอย่างเป็นระบบ (5 ตัวอย่าง)
-                    </h3>
-                </div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-700 ml-1 sm:ml-2">
+                    ตัวอย่างการคำนวณและการวิเคราะห์โจทย์
+                </h3>
 
-                <!-- Example Grid -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 md:gap-6" id="examples-container">
-                    <!-- Example items injected by JS -->
+                    <!-- Example items will be injected by JS -->
                 </div>
             </div>
         </section>
 
         <!-- SECTION: GROUP QUIZ -->
         <section id="group-quiz" class="hidden fade-in">
-            <div class="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+            <div
+                class="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
                     <button onclick="showSection('home')"
                         class="bg-white p-2 sm:p-2.5 rounded-full shadow hover:bg-slate-50 text-slate-600 text-sm sm:text-base focus:ring-2 focus:ring-indigo-500">
                         <i class="fa-solid fa-arrow-left"></i>
                     </button>
-                    <div>
-                        <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-900">ทดสอบแบบกลุ่ม (Group Quiz)</h2>
-                        <p class="text-xs text-slate-500">STAD Phase 2: ช่วยเหลือเพื่อนร่วมทีมในการคำนวณและตั้งสมการ</p>
-                    </div>
+                    <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-800">
+                        ทดสอบแบบกลุ่ม (Group Quiz)
+                    </h2>
                 </div>
+
                 <button onclick="setupGroupQuiz()"
-                    class="btn-hitech bg-indigo-600 text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl shadow-md hover:bg-indigo-700 active:scale-95 text-sm font-semibold w-full sm:w-auto focus:ring-2 focus:ring-indigo-300">
-                    <i class="fa-solid fa-shuffle mr-2"></i> สุ่มสถานการณ์ใหม่
+                    class="btn-hitech bg-indigo-600 text-white px-4 sm:px-6 py-2 sm:py-2.5 rounded-lg sm:rounded-xl shadow-lg hover:bg-indigo-700 active:scale-95 text-sm sm:text-base w-full sm:w-auto focus:ring-2 focus:ring-indigo-300">
+                    <i class="fa-solid fa-shuffle mr-2"></i> สุ่มโจทย์ใหม่
                 </button>
             </div>
 
@@ -495,19 +478,20 @@
 
         <!-- SECTION: SOLO QUIZ -->
         <section id="solo-quiz" class="hidden fade-in">
-            <div class="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+            <div
+                class="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
                     <button onclick="showSection('home')"
                         class="bg-white p-2 sm:p-2.5 rounded-full shadow hover:bg-slate-50 text-slate-600 text-sm sm:text-base focus:ring-2 focus:ring-indigo-500">
                         <i class="fa-solid fa-arrow-left"></i>
                     </button>
-                    <div>
-                        <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-900">ทดสอบแบบเดี่ยว (Solo Quiz)</h2>
-                        <p class="text-xs text-slate-500">STAD Phase 3: สอบย่อยรายบุคคล วัดความเข้าใจ (ห้ามช่วยเหลือกัน)</p>
-                    </div>
+                    <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-800">
+                        ทดสอบแบบเดี่ยว (Solo Quiz)
+                    </h2>
                 </div>
+
                 <button onclick="setupSoloQuiz()"
-                    class="btn-hitech bg-sky-600 text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl shadow-md hover:bg-sky-700 active:scale-95 text-sm font-semibold w-full sm:w-auto focus:ring-2 focus:ring-sky-300">
+                    class="btn-hitech bg-sky-600 text-white px-4 sm:px-6 py-2 sm:py-2.5 rounded-lg sm:rounded-xl shadow-lg hover:bg-sky-700 active:scale-95 text-sm sm:text-base w-full sm:w-auto focus:ring-2 focus:ring-sky-300">
                     <i class="fa-solid fa-shuffle mr-2"></i> สุ่มโจทย์ใหม่
                 </button>
             </div>
@@ -531,159 +515,162 @@
             }
         }
 
-        // --- SCENARIOS BASE FOR OPTIMIZATION PROBLEMS (6-8 Scenarios) ---
+        // --- CONSTANTS ---
         const scenariosBase = [
             {
-                id: 'fence_river',
-                type: 'การล้อมรั้วติดแม่น้ำ',
-                title: 'การล้อมพื้นที่ริมแม่น้ำให้ได้พื้นที่มากที่สุด',
-                desc: 'เกษตรกรต้องการล้อมรั้วที่ดินรูปสี่เหลี่ยมผืนผ้าติดริมฝั่งแม่น้ำตรง โดยไม่ล้อมด้านที่ติดแม่น้ำ หากมีลวดหนามยาวรวม <b>[N]</b>00 เมตร จงหาพื้นที่มากที่สุดที่เกษตรกรจะสามารถล้อมได้',
-                varUnit: '×100 เมตร',
-                ansUnit: 'ตารางเมตร',
+                id: 'rectangle_area',
+                type: 'พื้นที่มากที่สุด',
+                title: 'ทำรั้วเป็นรูปสี่เหลี่ยมผืนผ้า',
+                desc: 'มีเชือกยาว <b>[N]</b>0 เมตร ต้องการนำไปล้อมเป็นรูปสี่เหลี่ยมผืนผ้าเพียง 1 รูป โดยใช้เชือกทั้งหมด จงหาพื้นที่มากที่สุดที่สามารถล้อมได้',
+                varUnit: 'เมตร',
+                ansUnit: 'm²',
                 solve: (n) => {
-                    // Total fence perimeter = 2x + y = 100N  => y = 100N - 2x
-                    // Area A(x) = x(100N - 2x) = 100Nx - 2x^2
-                    // A'(x) = 100N - 4x = 0  => x = 25N
-                    // Max Area = 25N * 50N = 1250 * N^2
-                    return 1250 * n * n;
+                    // Perimeter = 10N m
+                    // 2x + 2y = 10N => x + y = 5N
+                    // Max area when x = y = 2.5N
+                    return 6.25 * n * n;
                 },
-                formula: '$$ P = 2x + y = 100(N) \\Rightarrow y = 100(N) - 2x $$ $$ A(x) = x(100(N) - 2x) = 100(N)x - 2x^2 $$ $$ A\'(x) = 100(N) - 4x = 0 \\Rightarrow x = 25(N) $$ $$ A_{\\text{max}} = 25(N) \\times 50(N) = 1250(N)^2 $$'
+                formula: '$$2x+2y=10N \\Rightarrow x+y=5N$$ $$A=xy=x(5N-x)$$ $$A\\text{ สูงสุดเมื่อ }x=\\frac{5N}{2},\\;y=\\frac{5N}{2}$$ $$A_{\\max}=\\frac{25N^2}{4}=6.25N^2$$'
             },
             {
-                id: 'open_box_volume',
-                type: 'กล่องเปิดฝาปริมาตรสูงสุด',
-                title: 'การพับแผ่นกระดาษเป็นกล่องไม่มีฝาปิด',
-                desc: 'แผ่นกระดาษแข็งรูปสี่เหลี่ยมจัตุรัสยาวด้านละ <b>[N]</b>0 เซนติเมตร ถูกตัดมุมทั้งสี่ออกเป็นรูปสี่เหลี่ยมจัตุรัสยาวด้านละ $x$ เซนติเมตร แล้วพับขอบขึ้นเป็นกล่องทรงสี่เหลี่ยมมุมฉากแบบไม่มีฝาปิด จงคำนวณหาความจุ (ปริมาตร) มากที่สุดของกล่องนี้',
-                varUnit: '×10 ซม.',
-                ansUnit: 'ลบ.ซม.',
+                id: 'three_side_fence',
+                type: 'พื้นที่สูงสุด',
+                title: 'แปลงผักชิดกำแพง',
+                desc: 'ต้องการทำแปลงผักรูปสี่เหลี่ยมผืนผ้าชิดกำแพง โดยใช้รั้วเพียง 3 ด้านรวมกันยาว <b>[N]</b>0 เมตร จงหาพื้นที่มากที่สุดของแปลงผัก',
+                varUnit: 'เมตร',
+                ansUnit: 'm²',
                 solve: (n) => {
-                    // Side length S = 10N
-                    // Base width & length = 10N - 2x, height = x
-                    // Volume V(x) = (10N - 2x)^2 * x = 4x^3 - 40Nx^2 + 100N^2x
-                    // V'(x) = 12x^2 - 80Nx + 100N^2 = 0 => 3x^2 - 20Nx + 25N^2 = 0
-                    // (3x - 5N)(x - 5N) = 0 => x = 5N/3
-                    // Max Vol = (10N - 10N/3)^2 * (5N/3) = (20N/3)^2 * (5N/3) = 2000N^3 / 27
-                    return (2000 * Math.pow(n, 3)) / 27;
+                    // x = width, y = length
+                    // 2x + y = 10N
+                    // A=x(10N-2x), maximum at x=2.5N, y=5N
+                    return 12.5 * n * n;
                 },
-                formula: '$$ V(x) = (10N - 2x)^2 x = 4x^3 - 40(N)x^2 + 100(N)^2 x $$ $$ V\'(x) = 12x^2 - 80(N)x + 100(N)^2 = 0 \\Rightarrow x = \\frac{5(N)}{3} $$ $$ V_{\\text{max}} = \\left(\\frac{20(N)}{3}\\right)^2 \\left(\\frac{5(N)}{3}\\right) = \\frac{2000(N)^3}{27} $$'
+                formula: '$$2x+y=10N \\Rightarrow y=10N-2x$$ $$A=x(10N-2x)$$ $$A\\text{ สูงสุดเมื่อ }x=2.5N$$ $$y=5N$$ $$A_{\\max}=12.5N^2$$'
             },
             {
-                id: 'profit_maximization',
-                type: 'เศรษฐศาสตร์: กำไรสูงสุด',
-                title: 'การวางแผนการผลิตเพื่อหากำไรสูงสุด',
-                desc: 'โรงงานผลิตสินค้าชนิดหนึ่งมีต้นทุนเฉลี่ยชิ้นละ 20 บาท โดยมีราคาขายต่อชิ้นเมื่อผลิต $x$ ชิ้นเท่ากับ $P(x) = <b>[N]</b>00 - 2x$ บาท จงหากำไรสูงสุดที่โรงงานแห่งนี้จะได้รับในการขายสินค้านี้',
-                varUnit: '×100 บาท',
+                id: 'open_box',
+                type: 'ปริมาตรมากที่สุด',
+                title: 'กล่องไร้ฝาจากแผ่นสี่เหลี่ยม',
+                desc: 'มีแผ่นกระดาษแข็งเป็นรูปสี่เหลี่ยมจัตุรัสด้านละ <b>[N]</b>2 เซนติเมตร ตัดมุมทั้ง 4 เป็นสี่เหลี่ยมจัตุรัสด้านละ x แล้วพับขึ้นเป็นกล่องไม่มีฝา จงหาปริมาตรสูงสุดของกล่อง',
+                varUnit: 'เซนติเมตร',
+                ansUnit: 'cm³',
+                solve: (n) => {
+                    // a=12N, V=x(12N-2x)^2
+                    // dV/dx=(12N-2x)(12N-6x)=0 => x=2N
+                    // V=2N*(8N)^2=128N^3
+                    return 128 * n * n * n;
+                },
+                formula: '$$V=x(12N-2x)^2$$ $$V\\prime(x)=(12N-2x)(12N-6x)$$ $$V\\prime(x)=0 \\Rightarrow x=2N$$ $$V_{\\max}=2N(8N)^2=128N^3$$'
+            },
+            {
+                id: 'profit_max',
+                type: 'กำไรสูงสุด',
+                title: 'วางแผนการผลิตเพื่อกำไร',
+                desc: 'กำไรจากการผลิตสินค้าเป็นฟังก์ชัน $$P(x)=-2x^2+8[N]x+100$$ เมื่อ x แทนจำนวนหน่วยที่ผลิต จงหากำไรสูงสุดที่ทำได้',
+                varUnit: 'หน่วย',
                 ansUnit: 'บาท',
                 solve: (n) => {
-                    // Revenue R(x) = x * (100N - 2x) = 100Nx - 2x^2
-                    // Cost C(x) = 20x
-                    // Profit P_total(x) = (100N - 20)x - 2x^2
-                    // P_total'(x) = (100N - 20) - 4x = 0 => x = 25N - 5
-                    // Max Profit = 2 * (25N - 5)^2
-                    const x = 25 * n - 5;
-                    return 2 * Math.pow(x, 2);
+                    // P(x)=-2x^2+8Nx+100
+                    // x=2N; Pmax= -2(4N^2)+16N^2+100=8N^2+100
+                    return 8 * n * n + 100;
                 },
-                formula: '$$ R(x) = 100(N)x - 2x^2, \\quad C(x) = 20x $$ $$ \\text{Profit}(x) = (100(N) - 20)x - 2x^2 $$ $$ \\text{Profit}\'(x) = 100(N) - 20 - 4x = 0 \\Rightarrow x = 25(N) - 5 $$ $$ \\text{Profit}_{\\text{max}} = 2(25(N) - 5)^2 $$'
+                formula: '$$P(x)=-2x^2+8Nx+100$$ $$P\\prime(x)=-4x+8N$$ $$P\\prime(x)=0\\Rightarrow x=2N$$ $$P_{\\max}=P(2N)=8N^2+100$$'
             },
             {
-                id: 'rectangle_min_perimeter',
-                type: 'เรขาคณิต: เส้นรอบรูปต่ำสุด',
-                title: 'การสร้างแปลงผักให้ประหยัดความยาวเส้นรอบรูปที่สุด',
-                desc: 'แปลงผักรูปสี่เหลี่ยมผืนผ้าแห่งหนึ่งถูกออกแบบให้มีพื้นที่คงที่เท่ากับ <b>[N]</b>00 ตารางเมตร จงหาความยาวเส้นรอบรูปที่น้อยที่สุดที่เป็นไปได้สำหรับแปลงผักนี้',
-                varUnit: '×100 ตร.ม.',
-                ansUnit: 'เมตร',
-                solve: (n) => {
-                    // Area xy = 100N => y = 100N / x
-                    // Perimeter P(x) = 2x + 2y = 2x + 200N / x
-                    // P'(x) = 2 - 200N / x^2 = 0 => x^2 = 100N => x = 10 * sqrt(N)
-                    // Min Perimeter = 4 * 10 * sqrt(N) = 40 * sqrt(N)
-                    return 40 * Math.sqrt(n);
-                },
-                formula: '$$ A = xy = 100(N) \\Rightarrow y = \\frac{100(N)}{x} $$ $$ P(x) = 2x + \\frac{200(N)}{x} \\Rightarrow P\'(x) = 2 - \\frac{200(N)}{x^2} = 0 $$ $$ x = 10\\sqrt{N} \\Rightarrow P_{\\text{min}} = 40\\sqrt{N} $$'
-            },
-            {
-                id: 'can_min_surface',
-                type: 'บรรจุภัณฑ์: พื้นที่ผิวน้อยที่สุด',
-                title: 'การออกแบบกระป๋องทรงกระบอกประหยัดวัสดุ',
-                desc: 'กระป๋องทรงกระบอกมีฝาปิด มีปริมาตรบรรจุคงที่เท่ากับ <b>[N]</b>000$\pi$ ลูกบาศก์เซนติเมตร จงหาความสูง ($h$) ของกระป๋องที่ทำให้ใช้วัสดุทำกระป๋องน้อยที่สุด (พื้นที่ผิวรวมน้อยที่สุด)',
-                varUnit: '×1000π ลบ.ซม.',
-                ansUnit: 'เซนติเมตร',
-                solve: (n) => {
-                    // Vol = pi * r^2 * h = 1000N * pi => r^2 * h = 1000N => h = 1000N / r^2
-                    // Area S(r) = 2*pi*r^2 + 2*pi*r*h = 2*pi*r^2 + 2000N*pi / r
-                    // S'(r) = 4*pi*r - 2000N*pi / r^2 = 0 => 4*r^3 = 2000N => r^3 = 500N => r = (500N)^(1/3)
-                    // h = 1000N / (500N)^(2/3) = 2 * (500N)^(1/3) = 2r
-                    return 2 * Math.pow(500 * n, 1/3);
-                },
-                formula: '$$ V = \\pi r^2 h = 1000(N)\\pi \\Rightarrow h = \\frac{1000(N)}{r^2} $$ $$ S(r) = 2\\pi r^2 + \\frac{2000(N)\\pi}{r} \\Rightarrow S\'(r) = 4\\pi r - \\frac{2000(N)\\pi}{r^2} = 0 $$ $$ r = (500N)^{\\frac{1}{3}} \\Rightarrow h_{\\text{min}} = 2(500N)^{\\frac{1}{3}} $$'
-            },
-            {
-                id: 'poster_min_paper',
-                type: 'การออกแบบสื่อ: พื้นที่กระดาษน้อยที่สุด',
-                title: 'การออกแบบโปสเตอร์โดยเว้นระยะขอบ',
-                desc: 'โปสเตอร์แผ่นหนึ่งมีพื้นที่ส่วนพิมพ์ข้อความ <b>[N]</b>00 ตารางเซนติเมตร โดยต้องเว้นขอบบน-ล่างด้านละ 4 ซม. และเว้นขอบซ้าย-ขวาด้านละ 2 ซม. จงหาพื้นที่ทั้งหมดของแผ่นกระดาษที่น้อยที่สุด',
-                varUnit: '×100 ตร.ซม.',
-                ansUnit: 'ตารางเซนติเมตร',
-                solve: (n) => {
-                    // Printed Area xy = 100N => y = 100N / x
-                    // Total Width = x + 4, Total Height = y + 8
-                    // Area A(x) = (x + 4)(100N/x + 8) = 100N + 8x + 400N/x + 32
-                    // A'(x) = 8 - 400N/x^2 = 0 => 8x^2 = 400N => x^2 = 50N => x = sqrt(50N)
-                    // Min Area = 2 * (sqrt(50N) + 4)^2
-                    const sqrt50N = Math.sqrt(50 * n);
-                    return 2 * Math.pow(sqrt50N + 4, 2);
-                },
-                formula: '$$ xy = 100(N) \\Rightarrow A(x) = (x+4)\\left(\\frac{100(N)}{x} + 8\\right) $$ $$ A\'(x) = 8 - \\frac{400(N)}{x^2} = 0 \\Rightarrow x = \\sqrt{50(N)} $$ $$ A_{\\text{min}} = 2\\left(\\sqrt{50(N)} + 4\\right)^2 $$'
-            },
-            {
-                id: 'shortest_distance_curve',
-                type: 'เรขาคณิตวิเคราะห์: ระยะทางสั้นสุด',
-                title: 'การหาระยะทางที่ใกล้ที่สุดจากจุดไปยังเส้นโค้ง',
-                desc: 'จงคำนวณหาระยะทางที่ใกล้ที่สุดจากจุดกำเนิดพิกัด $(0, <b>[N]</b>)$ ไปยังเส้นโค้งพาราโบลา $y = x^2$ (เมื่อ $N \\ge 1$)',
-                varUnit: 'หน่วยพิกัด',
+                id: 'quadratic_min',
+                type: 'ค่าต่ำสุดของฟังก์ชัน',
+                title: 'หาค่าต่ำสุดจากฟังก์ชันกำลังสอง',
+                desc: 'กำหนดฟังก์ชัน $$f(x)=x^2-6[N]x+12[N]+100$$ จงหาค่าต่ำสุดของฟังก์ชัน',
+                varUnit: 'x',
                 ansUnit: 'หน่วย',
                 solve: (n) => {
-                    // D^2 = (x - 0)^2 + (y - N)^2 = x^2 + (y - N)^2
-                    // Since x^2 = y, D^2(y) = y + (y - N)^2 = y^2 + (1 - 2N)y + N^2
-                    // d/dy (D^2) = 2y + 1 - 2N = 0 => y = N - 0.5
-                    // D_min = sqrt((N - 0.5) + (N - 0.5 - N)^2) = sqrt(N - 0.5 + 0.25) = sqrt(N - 0.25)
-                    return Math.sqrt(n - 0.25);
+                    // Vertex x=3N; fmin = 9N^2 -18N^2 +12N +100
+                    return -9 * n * n + 12 * n + 100;
                 },
-                formula: '$$ D^2 = x^2 + (y - N)^2 = y + (y - N)^2 $$ $$ \\frac{d(D^2)}{dy} = 2y + 1 - 2(N) = 0 \\Rightarrow y = N - 0.5 $$ $$ D_{\\text{min}} = \\sqrt{(N - 0.5) + (-0.5)^2} = \\sqrt{N - 0.25} $$'
+                formula: '$$f(x)=x^2-6Nx+12N+100$$ $$f\\prime(x)=2x-6N=0\\Rightarrow x=3N$$ $$f(3N)=9N^2-18N^2+12N+100$$ $$f_{\\min}=100+12N-9N^2$$'
+            },
+            {
+                id: 'product_max',
+                type: 'ผลคูณมากที่สุด',
+                title: 'ผลคูณของจำนวนสองจำนวน',
+                desc: 'จำนวนจริงบวกสองจำนวนมีผลบวกเท่ากับ <b>[N]</b>0 จงหาค่ามากที่สุดของผลคูณของจำนวนทั้งสอง',
+                varUnit: 'หน่วย',
+                ansUnit: 'หน่วย²',
+                solve: (n) => {
+                    // x+y=10N, product maximum at x=y=5N
+                    return 25 * n * n;
+                },
+                formula: '$$x+y=10N\\Rightarrow y=10N-x$$ $$P=xy=x(10N-x)$$ $$P\\prime(x)=10N-2x=0\\Rightarrow x=5N$$ $$y=5N$$ $$P_{\\max}=25N^2$$'
+            },
+            {
+                id: 'closest_line',
+                type: 'ระยะทางต่ำสุด',
+                title: 'จุดบนเส้นตรงที่ใกล้จุดกำเนิดที่สุด',
+                desc: 'พิจารณาจุดต่าง ๆ บนเส้นตรง $$y=x+2[N]$$ จงหาระยะทางที่น้อยที่สุดจากจุดบนเส้นตรงเส้นนี้ไปยังจุดกำเนิด',
+                varUnit: 'หน่วย',
+                ansUnit: 'หน่วย',
+                solve: (n) => {
+                    // d^2=x^2+(x+2N)^2
+                    // derivative=4x+4N => x=-N, y=N
+                    // d=sqrt(2N^2)=sqrt(2)N
+                    return Math.sqrt(2) * n;
+                },
+                formula: '$$d^2=x^2+y^2=x^2+(x+2N)^2$$ $$\\frac{d}{dx}(d^2)=4x+4N=0\\Rightarrow x=-N$$ $$y=N$$ $$d_{\\min}=\\sqrt{(-N)^2+N^2}=\\sqrt{2}N$$'
+            },
+            {
+                id: 'inscribed_rectangle',
+                type: 'พื้นที่สูงสุด',
+                title: 'สี่เหลี่ยมในวงกลม',
+                desc: 'กำหนดสี่เหลี่ยมผืนผ้ารูปหนึ่งจารึกอยู่ในวงกลมรัศมี <b>[N]</b> เมตร จงหาพื้นที่มากที่สุดของสี่เหลี่ยมผืนผ้า',
+                varUnit: 'เมตร',
+                ansUnit: 'm²',
+                solve: (n) => {
+                    // For rectangle in circle radius r, diagonal=2r.
+                    // Let half sides x,y => x^2+y^2=r^2; area=4xy max when x=y=r/sqrt2
+                    // Amax=2r^2=2N^2
+                    return 2 * n * n;
+                },
+                formula: '$$x^2+y^2=N^2$$ $$A=4xy$$ $$\\text{โดย }xy\\text{ มากที่สุดเมื่อ }x=y=\\frac{N}{\\sqrt2}$$ $$A_{\\max}=4\\left(\\frac{N}{\\sqrt2}\\right)^2=2N^2$$'
             }
         ];
 
-        // --- EXAMPLES DATA FOR LEARN SECTION (5 Examples) ---
+        // Updated example data with academic language
         const exampleData = [
             {
-                type: 'การล้อมรั้วเรขาคณิต',
-                title: 'ตัวอย่างที่ 1: การล้อมรั้วสี่เหลี่ยมผืนผ้าติดริมน้ำ',
-                q: 'ต้องการล้อมรั้วที่ดินรูปสี่เหลี่ยมผืนผ้าติดริมฝั่งแม่น้ำตรง โดยล้อมรั้วเพียง 3 ด้าน (ไม่ล้อมด้านติดแม่น้ำ) มีลวดหนามยาว 120 เมตร จงหาขนาดของพื้นที่ล้อมได้มากที่สุด',
-                method: '$$ \\text{ให้ด้านกว้างเท่ากับ } x \\text{ เมตร, ด้านยาวติดแม่น้ำเท่ากับ } y \\text{ เมตร} $$ $$ \\text{ความยาวรั้ว: } 2x + y = 120 \\Rightarrow y = 120 - 2x $$ $$ \\text{สร้างฟังก์ชันพื้นที่: } A(x) = x(120 - 2x) = 120x - 2x^2 $$ $$ \\text{หาจุดวิกฤต: } A\'(x) = 120 - 4x = 0 \\Rightarrow x = 30 \\text{ เมตร} $$ $$ \\text{ด้านยาว } y = 120 - 2(30) = 60 \\text{ เมตร} $$ $$ \\text{พื้นที่มากที่สุด } A = 30 \\times 60 = 1,800 \\text{ ตารางเมตร} $$'
+                type: 'พื้นที่มากที่สุด',
+                title: 'ตัวอย่างที่ 1: ทำรั้วสี่เหลี่ยมผืนผ้า',
+                q: 'มีลวดเส้นหนึ่งยาว 40 เมตร ต้องการนำมาทำเป็นกรอบรูปสี่เหลี่ยมผืนผ้า จงหาขนาดของสี่เหลี่ยมผืนผ้าที่ทำให้มีพื้นที่มากที่สุด',
+                method: '$$2x+2y=40$$ $$x+y=20\\Rightarrow y=20-x$$ $$A=xy=x(20-x)=20x-x^2$$ $$A\\prime(x)=20-2x=0\\Rightarrow x=10$$ $$y=10$$ $$A_{\\max}=10(10)=100\\text{ m}^2$$ $$\\therefore\\text{ ต้องเป็นสี่เหลี่ยมจัตุรัสด้านละ }10\\text{ m}$$'
             },
             {
-                type: 'การทำกล่องทรงสี่เหลี่ยมมุมฉาก',
-                title: 'ตัวอย่างที่ 2: ปริมาตรสูงสุดของกล่องเปิดฝา',
-                q: 'แผ่นสังกะสีรูปสี่เหลี่ยมจัตุรัสยาวด้านละ 30 ซม. ตัดมุมทั้งสี่ออกเป็นสี่เหลี่ยมจัตุรัสยาวด้านละ $x$ ซม. แล้วพับขอบขึ้นเป็นกล่อง จงหาความยาว $x$ ที่ทำให้ได้กล่องมีปริมาตรมากที่สุด',
-                method: '$$ \\text{ฐานกล่องยาวด้านละ } 30 - 2x \\text{ ซม., ความสูงกล่องเท่ากับ } x \\text{ ซม.} $$ $$ \\text{ฟังก์ชันปริมาตร: } V(x) = (30 - 2x)^2 x = 4x^3 - 120x^2 + 900x $$ $$ \\text{หาอนุพันธ์: } V\'(x) = 12x^2 - 240x + 900 = 0 $$ $$ 12(x^2 - 20x + 75) = 0 \\Rightarrow (x - 5)(x - 15) = 0 $$ $$ \\text{เนื่องจาก } x < 15 \\text{ ดังนั้น } x = 5 \\text{ เซนติเมตร} $$ $$ \\text{ปริมาตรมากที่สุด } V(5) = (20)^2 \\times 5 = 2,000 \\text{ ลูกบาศก์เซนติเมตร} $$'
+                type: 'พื้นที่สูงสุด',
+                title: 'ตัวอย่างที่ 2: แปลงผักชิดกำแพง',
+                q: 'ต้องการทำแปลงผักชิดกำแพง โดยมีรั้วสำหรับอีก 3 ด้านรวมกันยาว 60 เมตร จงหาพื้นที่มากที่สุด',
+                method: '$$2x+y=60\\Rightarrow y=60-2x$$ $$A=x(60-2x)=60x-2x^2$$ $$A\\prime(x)=60-4x=0\\Rightarrow x=15$$ $$y=60-30=30$$ $$A_{\\max}=15(30)=450\\text{ m}^2$$ $$\\therefore\\text{ กว้าง }15\\text{ m}\\text{ และยาว }30\\text{ m}$$'
             },
             {
-                type: 'การประยุกต์ทางเศรษฐศาสตร์',
-                title: 'ตัวอย่างที่ 3: การหากำไรสูงสุดของการขายสินค้า',
-                q: 'บริษัทแห่งหนึ่งขายสินค้า $x$ ชิ้น ในราคาชิ้นละ $150 - 0.5x$ บาท โดยมีต้นทุนรวม $C(x) = 50x + 1000$ บาท จงหาจำนวนสินค้าที่ต้องผลิตเพื่อความได้กำไรสูงสุด',
-                method: '$$ \\text{ฟังก์ชันรายรับ: } R(x) = x(150 - 0.5x) = 150x - 0.5x^2 $$ $$ \\text{ฟังก์ชันกำไร: } P(x) = R(x) - C(x) $$ $$ P(x) = (150x - 0.5x^2) - (50x + 1000) = -0.5x^2 + 100x - 1000 $$ $$ \\text{หาอนุพันธ์กำไร: } P\'(x) = -x + 100 = 0 \\Rightarrow x = 100 \\text{ ชิ้น} $$ $$ \\text{กำไรสูงสุด } P(100) = -0.5(100)^2 + 100(100) - 1000 = 4,000 \\text{ บาท} $$'
+                type: 'ปริมาตรมากที่สุด',
+                title: 'ตัวอย่างที่ 3: กล่องไร้ฝา',
+                q: 'แผ่นกระดาษแข็งเป็นรูปสี่เหลี่ยมจัตุรัสด้านละ 12 เซนติเมตร ตัดมุมทั้งสี่ด้านละ x เซนติเมตร แล้วพับขึ้นเป็นกล่องไม่มีฝา จงหาค่า x ที่ทำให้ปริมาตรมากที่สุด',
+                method: '$$V=x(12-2x)^2$$ $$V\\prime(x)=(12-2x)(12-6x)$$ $$V\\prime(x)=0\\Rightarrow x=2\\text{ หรือ }x=6$$ $$x=6\\text{ ทำให้ฐานยุบเหลือศูนย์ จึงไม่เหมาะสม}$$ $$\\therefore x=2\\text{ cm}$$ $$V_{\\max}=2(8)^2=128\\text{ cm}^3$$'
             },
             {
-                type: 'การออกแบบบรรจุภัณฑ์',
-                title: 'ตัวอย่างที่ 4: พื้นที่ผิวรวมน้อยที่สุดของกระป๋องทรงกระบอก',
-                q: 'กระป๋องทรงกระบอกปิดสนิทมีความจุ $54\pi$ ลบ.ซม. จงหารัศมีของฐาน ($r$) ที่ทำให้ใช้วัสดุในการทำกระป๋องน้อยที่สุด (พื้นที่ผิวรวมน้อยที่สุด)',
-                method: '$$ \\text{ปริมาตร: } V = \\pi r^2 h = 54\\pi \\Rightarrow h = \\frac{54}{r^2} $$ $$ \\text{พื้นที่ผิวรวม: } S(r) = 2\\pi r^2 + 2\\pi r h = 2\\pi r^2 + 2\\pi r \\left(\\frac{54}{r^2}\\right) = 2\\pi r^2 + \\frac{108\\pi}{r} $$ $$ \\text{หาจุดวิกฤต: } S\'(r) = 4\\pi r - \\frac{108\\pi}{r^2} = 0 $$ $$ 4\\pi r^3 = 108\\pi \\Rightarrow r^3 = 27 \\Rightarrow r = 3 \\text{ เซนติเมตร} $$'
+                type: 'กำไรสูงสุด',
+                title: 'ตัวอย่างที่ 4: กำไรจากการผลิตสินค้า',
+                q: 'กำไรของร้านค้ากำหนดโดยฟังก์ชัน $$P(x)=-x^2+20x+100$$ เมื่อ x คือจำนวนสินค้าที่ผลิต จงหาจำนวนสินค้าที่ทำให้กำไรสูงสุดและหากำไรสูงสุด',
+                method: '$$P\\prime(x)=-2x+20$$ $$P\\prime(x)=0\\Rightarrow x=10$$ $$P\\prime\\prime(x)=-2<0$$ $$\\therefore x=10\\text{ ให้ค่าสูงสุด}$$ $$P(10)=-(10)^2+20(10)+100=200$$ $$\\therefore\\text{ ผลิต }10\\text{ หน่วย จะได้กำไรสูงสุด }200\\text{ บาท}$$'
             },
             {
-                type: 'ปัญหาเกี่ยวกับตัวเลข',
-                title: 'ตัวอย่างที่ 5: ผลบวกและผลคูณของจำนวนจริง',
-                q: 'จงหาจำนวนจริงบวกสองจำนวน ซึ่งมีผลบวกเท่ากับ 20 และมีผลคูณของจำนวนแรกกับกำลังสองของจำนวนที่สองมากที่สุด',
-                method: '$$ \\text{ให้จำนวนแรกเป็น } x, \\text{ จำนวนที่สองเป็น } y \\Rightarrow x + y = 20 \\Rightarrow x = 20 - y $$ $$ \\text{ฟังก์ชันผลคูณเป้าหมาย: } f(y) = x \\cdot y^2 = (20 - y)y^2 = 20y^2 - y^3 $$ $$ \\text{หาอนุพันธ์: } f\'(y) = 40y - 3y^2 = 0 \\Rightarrow y(40 - 3y) = 0 $$ $$ \\text{เนื่องจากเป็นจำนวนจริงบวก } y = \\frac{40}{3}, \\quad x = 20 - \\frac{40}{3} = \\frac{20}{3} $$'
+                type: 'ค่าต่ำสุด',
+                title: 'ตัวอย่างที่ 5: ค่าต่ำสุดของฟังก์ชัน',
+                q: 'กำหนด $$f(x)=x^2-8x+19$$ จงหาค่าต่ำสุดของฟังก์ชัน',
+                method: '$$f\\prime(x)=2x-8$$ $$f\\prime(x)=0\\Rightarrow x=4$$ $$f\\prime\\prime(x)=2>0$$ $$\\therefore x=4\\text{ ให้ค่าต่ำสุด}$$ $$f(4)=16-32+19=3$$ $$\\therefore f_{\\min}=3$$'
+            },
+            {
+                type: 'ระยะทางต่ำสุด',
+                title: 'ตัวอย่างที่ 6: จุดบนเส้นตรงที่ใกล้จุดกำเนิด',
+                q: 'จงหาจุดบนเส้นตรง $$y=x+2$$ ที่มีระยะห่างจากจุดกำเนิดสั้นที่สุด',
+                method: '$$d^2=x^2+y^2=x^2+(x+2)^2$$ $$d^2=2x^2+4x+4$$ $$\\frac{d}{dx}(d^2)=4x+4=0\\Rightarrow x=-1$$ $$y=-1+2=1$$ $$d_{\\min}=\\sqrt{(-1)^2+1^2}=\\sqrt2$$ $$\\therefore\\text{ จุดที่ต้องการคือ }(-1,1)$$'
             }
         ];
 
@@ -739,15 +726,16 @@
                 solDiv.classList.remove('hidden');
                 solDiv.classList.add('fade-in');
                 btn.innerHTML = '<i class="fa-solid fa-eye-slash mr-2"></i>ซ่อนวิธีทำ';
-                btn.classList.replace('bg-indigo-100', 'bg-slate-200');
-                btn.classList.replace('text-indigo-700', 'text-slate-700');
+                btn.classList.replace('bg-pink-100', 'bg-slate-200');
+                btn.classList.replace('text-pink-700', 'text-slate-700');
+                // Ensure MathJax renders if not already
                 typesetMath(solDiv);
             } else {
                 solDiv.classList.add('hidden');
                 solDiv.classList.remove('fade-in');
                 btn.innerHTML = '<i class="fa-solid fa-eye mr-2"></i>แสดงวิธีทำ';
-                btn.classList.replace('bg-slate-200', 'bg-indigo-100');
-                btn.classList.replace('text-slate-700', 'text-indigo-700');
+                btn.classList.replace('bg-slate-200', 'bg-pink-100');
+                btn.classList.replace('text-slate-700', 'text-pink-700');
             }
         }
 
@@ -755,25 +743,33 @@
         function renderExamples() {
             const container = document.getElementById('examples-container');
             container.innerHTML = exampleData.map((ex, idx) => {
+                const visualContent = ex.visual ? `
+                    <div class="mb-3 sm:mb-4 flex justify-center bg-slate-50 rounded-lg p-4 overflow-hidden">
+                       ${ex.visual}
+                    </div>` : '';
+
                 return `
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between" role="article">
+                <div class="bg-white p-4 sm:p-5 md:p-6 rounded-xl sm:rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition flex flex-col justify-between" role="article" aria-label="ตัวอย่างที่ ${idx + 1}: ${ex.title}">
                     <div>
-                        <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
-                            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full">${ex.type}</span>
-                            <span class="text-slate-400 text-xs font-mono">Ex ${idx + 1}</span>
+                        <div class="flex items-center justify-between mb-2 sm:mb-3 flex-wrap gap-2">
+                            <span class="bg-pink-100 text-pink-700 text-xs font-bold px-2 sm:px-3 py-1 rounded-full" aria-label="ประเภท: ${ex.type}">${ex.type}</span>
+                            <span class="text-slate-400 text-xs sm:text-sm">Ex ${idx + 1}</span>
                         </div>
-                        <h4 class="font-bold text-base text-slate-800 mb-2">${ex.title}</h4>
-                        <p class="text-slate-600 text-sm mb-4 leading-relaxed">${ex.q}</p>
+                        <h4 class="font-bold text-sm sm:text-base text-slate-800 mb-2">${ex.title}</h4>
+                        <p class="text-slate-600 text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed">${ex.q}</p>
+                        ${visualContent}
                     </div>
-                    
+
                     <div>
-                        <button id="btn-sol-${idx}" onclick="toggleSolution(${idx})" class="w-full bg-indigo-100 text-indigo-700 py-2.5 rounded-xl text-xs sm:text-sm font-semibold hover:bg-indigo-200 transition mb-2">
+                        <button id="btn-sol-${idx}" onclick="toggleSolution(${idx})"
+                            class="w-full bg-pink-100 text-pink-700 py-2 rounded-lg text-xs sm:text-sm font-semibold hover:bg-pink-200 transition mb-2">
                             <i class="fa-solid fa-eye mr-2"></i>แสดงวิธีทำ
                         </button>
 
-                        <div id="sol-${idx}" class="hidden bg-slate-50 p-4 rounded-xl border border-slate-200 transition-all duration-300">
-                            <p class="text-xs text-indigo-900 font-bold mb-2"><i class="fa-solid fa-square-root-variable mr-1"></i>ขั้นตอนการแสดงวิธีคิด:</p>
-                            <div class="text-slate-800 text-xs sm:text-sm mathjax-loading leading-loose">
+                        <div id="sol-${idx}"
+                            class="hidden bg-slate-50 p-2 sm:p-3 rounded-lg border border-slate-200 transition-all duration-300">
+                            <p class="text-xs text-slate-600 font-semibold mb-1">เฉลยวิธีทำ:</p>
+                            <div class="text-slate-800 text-xs sm:text-sm mathjax-loading">
                                 ${ex.method}
                             </div>
                         </div>
@@ -782,6 +778,8 @@
                 `;
             }).join('');
 
+            // Only typeset non-hidden math initially to save performance,
+            // but for simplicity we can typeset container.
             typesetMath(container);
         }
 
@@ -792,9 +790,10 @@
         }
 
         function formatDesc(desc, nVal) {
+            // Replace [N]
             let formatted = desc;
             if (formatted.includes('<b>[N]</b>')) {
-                formatted = formatted.replace('<b>[N]</b>', `<span class="text-indigo-600 font-bold text-base sm:text-lg underline decoration-amber-400 decoration-2">${nVal || '?'}</span>`);
+                formatted = formatted.replace('<b>[N]</b>', `<span class="text-pink-600 font-bold text-base sm:text-lg underline decoration-dashed">${nVal || '?'}</span>`);
             }
             if (formatted.includes('[N]')) {
                 formatted = formatted.replace('[N]', `${nVal || '?'}`);
@@ -805,53 +804,77 @@
         // --- QUIZ LOGIC ---
         function createQuizCardHTML(scenario, index, isSolo = false) {
             const cardId = isSolo ? `solo-0` : `group-${index}`;
-            const title = isSolo ? 'แบบทดสอบรายบุคคล (Solo Quiz)' : `กลุ่มที่ ${index + 1} (STAD Team Study)`;
-            const inputLabel = isSolo ? 'ป้อนเลขที่ของคุณ (ค่า N)' : 'ป้อนผลรวมเลขที่สมาชิกในกลุ่ม (ค่า N)';
+            const title = isSolo ? 'แบบทดสอบรายบุคคล' : `กลุ่มที่ ${index + 1}`;
+            const inputLabel = isSolo ? 'ค่าตัวแปร N' : 'ค่าตัวแปร N ของทีม';
+
+            // Check for Visual
+            let visualHTML = '';
+            if (scenario.visual) {
+                // If visual has [N], we will replace it dynamically in updateQuestionText
+                // For initial render, keep it as is or show default
+                visualHTML = `<div class="mb-3 flex justify-center" id="visual-${cardId}">${scenario.visual}</div>`;
+            }
 
             return `
-            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden" id="card-${cardId}" role="article">
-                <div class="bg-gradient-to-r ${isSolo ? 'from-sky-600 to-indigo-700' : 'from-indigo-700 to-purple-800'} p-4 text-white flex justify-between items-center flex-wrap gap-2">
-                    <h3 class="font-bold text-base sm:text-lg flex items-center">
-                        <i class="fa-solid ${isSolo ? 'fa-user-graduate' : 'fa-users'} mr-2 text-amber-300"></i>${title}
-                    </h3>
-                    <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full text-white font-medium backdrop-blur-sm">${scenario.type}</span>
+            <div class="bg-white rounded-xl sm:rounded-2xl shadow-lg border border-slate-100 overflow-hidden" id="card-${cardId}" role="article" aria-label="${title}">
+                <div class="bg-gradient-to-r ${isSolo ? 'from-sky-500 to-cyan-500' : 'from-pink-500 to-purple-600'} p-3 sm:p-4 text-white flex justify-between items-center flex-wrap gap-2">
+                    <h3 class="font-bold text-base sm:text-lg"><i class="fa-solid ${isSolo ? 'fa-user' : 'fa-users'} mr-1 sm:mr-2" aria-hidden="true"></i>${title}</h3>
+                    <span class="text-xs bg-white/20 px-2 py-1 rounded text-white font-mono" aria-label="ประเภท: ${scenario.type}">${scenario.type}</span>
                 </div>
-                
-                <div class="p-5 sm:p-6">
-                    <h4 class="font-bold text-slate-800 text-base mb-2">${scenario.title}</h4>
-                    <div class="min-h-[60px] mb-4 text-slate-700 text-xs sm:text-sm leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-100" id="desc-${cardId}" aria-live="polite">
+
+                <div class="p-4 sm:p-5 md:p-6">
+                    ${visualHTML}
+
+                    <div class="min-h-[60px] sm:min-h-[80px] mb-3 sm:mb-4 text-slate-700 text-xs sm:text-sm leading-relaxed" id="desc-${cardId}" aria-live="polite">
                         ${formatDesc(scenario.desc, null)}
                     </div>
 
-                    <div class="space-y-4">
+                    <div class="space-y-3 sm:space-y-4">
+
                         <!-- Input Variable -->
                         <div>
-                            <label for="input-n-${cardId}" class="block text-xs font-semibold text-indigo-900 mb-1">
-                                <i class="fa-solid fa-arrow-right-to-bracket text-indigo-500 mr-1"></i>${inputLabel}
+                            <label for="input-n-${cardId}" class="block text-xs font-semibold text-slate-500 mb-1">
+                                ${inputLabel}
                             </label>
-                            <input type="number" id="input-n-${cardId}" min="1" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="กรอกตัวเลขจำนวนเต็ม N..." oninput="updateQuestionText('${cardId}', '${scenario.id}')" onkeypress="if(event.key==='Enter') document.getElementById('input-ans-${cardId}').focus()">
+                            <input type="number" id="input-n-${cardId}"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 sm:py-2 text-slate-800 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500 transition"
+                                placeholder="กรอกค่า N เช่น 2, 3, 4..."
+                                oninput="updateQuestionText('${cardId}', '${scenario.id}')"
+                                aria-label="${inputLabel}"
+                                onkeypress="if(event.key==='Enter') document.getElementById('input-ans-${cardId}').focus()">
                         </div>
 
                         <!-- Input Answer -->
                         <div>
-                            <label for="input-ans-${cardId}" class="block text-xs font-semibold text-indigo-900 mb-1">
-                                <i class="fa-solid fa-calculator text-indigo-500 mr-1"></i>คำตอบที่คำนวณได้ (${scenario.ansUnit})
+                            <label for="input-ans-${cardId}" class="block text-xs font-semibold text-slate-500 mb-1">
+                                คำตอบที่ได้ (${scenario.ansUnit})
                             </label>
-                            <input type="number" id="input-ans-${cardId}" step="0.01" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition" placeholder="ทศนิยมไม่เกิน 2 ตำแหน่ง" onkeypress="if(event.key==='Enter') checkAnswer('${cardId}', '${scenario.id}')">
+                            <input type="number" id="input-ans-${cardId}" step="0.01"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 sm:py-2 text-slate-800 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition"
+                                placeholder="กรอกคำตอบทศนิยม 2 ตำแหน่ง"
+                                aria-label="คำตอบที่ได้ในหน่วย ${scenario.ansUnit}"
+                                onkeypress="if(event.key==='Enter') checkAnswer('${cardId}', '${scenario.id}')">
                         </div>
 
-                        <div class="flex gap-2 pt-1">
-                            <button onclick="checkAnswer('${cardId}', '${scenario.id}')" class="flex-1 bg-indigo-700 text-white py-2.5 rounded-xl font-semibold hover:bg-indigo-800 active:scale-95 transition shadow-md text-sm focus:ring-2 focus:ring-indigo-400">
-                                <i class="fa-solid fa-check mr-1.5"></i>ตรวจคำตอบ
+                        <div class="flex gap-2">
+                            <button onclick="checkAnswer('${cardId}', '${scenario.id}')"
+                                class="flex-1 bg-slate-800 text-white py-2.5 sm:py-2 rounded-lg font-medium hover:bg-slate-700 active:scale-95 transition shadow-md text-sm sm:text-base focus:ring-2 focus:ring-slate-400"
+                                aria-label="ตรวจคำตอบ">
+                                <i class="fa-solid fa-check mr-2" aria-hidden="true"></i>ตรวจคำตอบ
                             </button>
-                            <button onclick="clearQuizCard('${cardId}')" class="bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl font-medium hover:bg-slate-300 active:scale-95 transition shadow-sm text-sm focus:ring-2 focus:ring-slate-400">
-                                <i class="fa-solid fa-rotate-left"></i>
+
+                            <button onclick="clearQuizCard('${cardId}')"
+                                class="bg-slate-200 text-slate-700 px-4 py-2.5 sm:py-2 rounded-lg font-medium hover:bg-slate-300 active:scale-95 transition shadow-sm text-sm sm:text-base focus:ring-2 focus:ring-slate-400"
+                                aria-label="เคลียร์ข้อมูล">
+                                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
                             </button>
                         </div>
                     </div>
 
                     <!-- Result Area -->
-                    <div id="result-${cardId}" class="hidden mt-4 pt-4 border-t border-slate-200" aria-live="polite" aria-atomic="true"></div>
+                    <div id="result-${cardId}"
+                        class="hidden mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-slate-100"
+                        aria-live="polite" aria-atomic="true"></div>
                 </div>
             </div>
             `;
@@ -873,6 +896,7 @@
                 currentScenarios[key] = sc;
                 container.innerHTML += createQuizCardHTML(sc, idx, false);
             });
+
             typesetMath();
         }
 
@@ -894,8 +918,15 @@
             const scenario = currentScenarios[cardId];
 
             if (val && scenario) {
+                // Update Description
                 document.getElementById(`desc-${cardId}`).innerHTML = formatDesc(scenario.desc, val);
                 typesetMath(document.getElementById(`desc-${cardId}`));
+
+                // Update Visual if present
+                const visualEl = document.getElementById(`visual-${cardId}`);
+                if (visualEl && scenario.visual) {
+                    visualEl.innerHTML = formatDesc(scenario.visual, val);
+                }
             }
         }
 
@@ -907,6 +938,12 @@
             if (scenario) {
                 document.getElementById(`desc-${cardId}`).innerHTML = formatDesc(scenario.desc, null);
                 typesetMath(document.getElementById(`desc-${cardId}`));
+
+                // Reset Visual
+                const visualEl = document.getElementById(`visual-${cardId}`);
+                if (visualEl && scenario.visual) {
+                    visualEl.innerHTML = formatDesc(scenario.visual, null);
+                }
             }
 
             const resultDiv = document.getElementById(`result-${cardId}`);
@@ -924,15 +961,16 @@
             const cardElement = document.getElementById(`card-${cardId}`);
 
             if (isNaN(nVal) || isNaN(userAns)) {
-                alert("กรุณากรอกตัวเลขค่า N และคำตอบให้ครบถ้วน");
+                alert("กรุณากรอกค่า N และคำตอบให้ครบถ้วน");
                 return;
             }
 
-            // Calculate Correct Answer using exact JS solver algorithm
+            // Calculate Correct Answer
             const correctAns = scenario.solve(nVal);
             const diff = Math.abs(correctAns - userAns);
-            const isCorrect = diff <= 0.1; // Lenient tolerance for float rounding
+            const isCorrect = diff <= 0.05; // Slightly lenient for rounding
 
+            // Add visual feedback to card
             if (isCorrect) {
                 cardElement.classList.add('result-correct');
                 setTimeout(() => cardElement.classList.remove('result-correct'), 600);
@@ -941,39 +979,53 @@
                 setTimeout(() => cardElement.classList.remove('result-incorrect'), 500);
             }
 
+            // HTML for Result with enhanced animations
             let html = '';
+
             if (isCorrect) {
                 html = `
-                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-400 rounded-xl p-4 text-center result-correct shadow-md">
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 border-2 border-green-300 rounded-lg p-3 sm:p-4 text-center result-correct shadow-lg">
                         <div class="result-icon">
-                            <i class="fa-solid fa-circle-check text-emerald-500 text-4xl mb-2"></i>
+                            <i class="fa-solid fa-circle-check text-green-500 text-3xl sm:text-4xl mb-2 animate-bounce"></i>
                         </div>
-                        <h4 class="text-emerald-800 font-bold text-lg mb-1">🎉 คำตอบถูกต้องสมบูรณ์! เก่งมาก! 🎉</h4>
-                        <p class="text-xs sm:text-sm text-emerald-700 mt-1">คำตอบที่ถูกต้องคือ <strong>${correctAns.toFixed(2)}</strong> ${scenario.ansUnit}</p>
+                        <h4 class="text-green-700 font-bold text-base sm:text-lg mb-1">🎉 ถูกต้อง! วิเคราะห์ได้ดีมาก! 🎉</h4>
+                        <p class="text-xs sm:text-sm text-green-600 mt-1">
+                            คำตอบที่ถูกคือ <strong>${correctAns.toFixed(2)}</strong>
+                        </p>
                     </div>
                 `;
             } else {
                 html = `
-                    <div class="bg-gradient-to-br from-rose-50 to-red-50 border-2 border-rose-300 rounded-xl p-4 text-center result-incorrect shadow-md">
+                    <div class="bg-gradient-to-br from-red-50 to-rose-50 border-2 border-red-300 rounded-lg p-3 sm:p-4 text-center result-incorrect shadow-lg">
                         <div class="result-icon">
-                            <i class="fa-solid fa-circle-xmark text-rose-500 text-4xl mb-2"></i>
+                            <i class="fa-solid fa-circle-xmark text-red-500 text-3xl sm:text-4xl mb-2"></i>
                         </div>
-                        <h4 class="text-rose-800 font-bold text-lg mb-1">❌ คำตอบยังไม่ถูกต้อง ลองคำนวณอีกครั้งนะ</h4>
-                        <p class="text-xs sm:text-sm text-rose-700">คำตอบที่ถูกต้องคือประมาณ <strong>${correctAns.toFixed(2)}</strong> ${scenario.ansUnit}</p>
-                        <p class="text-xs text-slate-500 mt-1">คำตอบของคุณ: <strong>${userAns.toFixed(2)}</strong></p>
+                        <h4 class="text-red-700 font-bold text-base sm:text-lg mb-1">❌ ลองทบทวนขั้นตอนอีกครั้ง</h4>
+                        <p class="text-xs sm:text-sm text-red-600">
+                            คำตอบที่ถูกคือ <strong>${correctAns.toFixed(2)}</strong>
+                        </p>
+                        <p class="text-xs text-slate-500 mt-1">
+                            คำตอบของคุณ: <strong>${userAns.toFixed(2)}</strong>
+                        </p>
                     </div>
                 `;
             }
 
             // Show Solution Logic
             html += `
-                <div class="mt-4 bg-slate-50 p-4 rounded-xl border border-slate-200 text-left text-xs sm:text-sm">
-                    <p class="font-bold text-indigo-900 mb-2"><i class="fa-solid fa-square-root-variable mr-1"></i>สูตรและแนวคิดการคำนวณ:</p>
-                    <p class="text-slate-600 mb-2">เมื่อแทนค่าตัวแปร $N = <strong>${nVal}</strong>$ ลงในสมการเป้าหมาย:</p>
-                    <div class="text-slate-900 bg-white p-3.5 rounded-xl border border-slate-300 text-center my-3 overflow-x-auto mathjax-loading">
+                <div class="mt-3 sm:mt-4 bg-slate-50 p-3 sm:p-4 rounded-lg border border-slate-200 text-left text-xs sm:text-sm">
+                    <p class="font-bold text-slate-700 mb-2">
+                        <i class="fa-solid fa-calculator mr-1" aria-hidden="true"></i>วิธีทำ:
+                    </p>
+                    <p class="text-slate-600 mb-2">กำหนดค่า N = <strong>${nVal}</strong></p>
+                    <div class="text-slate-800 bg-white p-3 rounded-lg border-2 border-slate-200 text-center text-sm sm:text-base md:text-lg my-3 overflow-x-auto mathjax-loading">
                         ${scenario.formula}
                     </div>
-                    <p class="text-slate-700 text-center text-xs sm:text-sm mt-2">คำนวณสรุปผลลัพธ์ $\\approx$ <strong class="text-indigo-700 font-bold text-base">${correctAns.toFixed(2)}</strong> ${scenario.ansUnit}</p>
+                    <p class="text-slate-600 text-center text-xs sm:text-sm mt-2">
+                        แทนค่าได้คำตอบ ≈
+                        <strong class="text-pink-600 text-base">${correctAns.toFixed(2)}</strong>
+                        ${scenario.ansUnit}
+                    </p>
                 </div>
             `;
 
@@ -1004,6 +1056,7 @@
                     }
                 };
             }
+
             typesetMath();
         });
     </script>
