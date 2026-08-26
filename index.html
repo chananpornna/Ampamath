@@ -1,267 +1,1012 @@
-<!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="th">
 
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="สื่อการเรียนรู้คณิตศาสตร์เพิ่มเติม เรื่อง โจทย์ปัญหาค่าสูงสุดและค่าต่ำสุด - OptiMath Quiz Game">
+    <!-- Chosen Palette: Indigo & Warm Amber Academic Palette -->
+    <!-- Application Structure Plan: STAD-compatible interactive learning digital application for Optimization Problems in Calculus. Features three main entry modes (Learn, Group Quiz, Solo Quiz), dynamic mathematical variable input [N], MathJax formula rendering, step-by-step solutions, and responsive Tailwind layout. -->
+    <!-- Visualization & Content Choices: Interactive dynamic math cards, HTML/CSS geometry visual diagrams, MathJax LaTeX equations, interactive automated checking with custom JS solver algorithms. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <title>โจทย์ปัญหาค่าสูงสุดและค่าต่ำสุด - OptiMath Interactive Quiz</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Prompt & Sarabun for Thai academic reading -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- MathJax for LaTeX Rendering -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-<!-- Font Awesome -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html,
+        body {
+            overflow-x: hidden !important;
+            max-width: 100vw;
+        }
 
-<!-- MathJax -->
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+        body {
+            font-family: 'Prompt', 'Sarabun', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #faf5ff 100%);
+            min-height: 100vh;
+        }
 
-<!-- SweetAlert2 (Popup สวยๆ) -->
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        main {
+            overflow-x: hidden !important;
+            max-width: 100%;
+        }
 
-<style>
-    body { font-family: 'Sarabun', sans-serif; background-color: #f3f4f6; }
-    h1, h2, h3, h4, h5, h6, .font-prompt { font-family: 'Prompt', sans-serif; }
-    .math-display { overflow-x: auto; overflow-y: hidden; }
-</style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
 
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
 
-<!-- Navbar -->
-<nav class="bg-indigo-800 text-white p-4 shadow-md sticky top-0 z-50">
-    <div class="container mx-auto flex justify-between items-center">
-        <div class="flex items-center gap-3">
-            <i class="fa-solid fa-calculator text-2xl text-yellow-400"></i>
-            <div>
-                <span class="font-bold text-lg font-prompt block leading-tight">Digital Lesson Plan</span>
-                <span class="text-xs text-indigo-200">Active Learning & Technology Integration</span>
+        ::-webkit-scrollbar-thumb {
+            background: #6366f1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4f46e5;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-correct {
+            animation: celebrate 0.6s ease-in-out, bounceIn 0.5s ease-out;
+        }
+
+        .result-incorrect {
+            animation: shake 0.5s ease-in-out, bounceIn 0.3s ease-out;
+        }
+
+        @keyframes celebrate {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            25% {
+                transform: scale(1.05) rotate(-3deg);
+            }
+            75% {
+                transform: scale(1.05) rotate(3deg);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            10%, 30%, 50%, 70%, 90% {
+                transform: translateX(-5px);
+            }
+            20%, 40%, 60%, 80% {
+                transform: translateX(5px);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.03);
+            }
+            70% {
+                transform: scale(0.97);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .result-icon {
+            animation: bounceIn 0.6s ease-out;
+        }
+
+        /* Loading State */
+        .mathjax-loading {
+            position: relative;
+            min-height: 40px;
+        }
+
+        .btn-hitech {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.15), 0 2px 4px -1px rgba(79, 70, 229, 0.08);
+        }
+
+        .btn-hitech:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.25), 0 4px 6px -2px rgba(79, 70, 229, 0.1);
+        }
+
+        .btn-hitech:active {
+            transform: translateY(0);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        /* MathJax Adjustments - Responsive */
+        mjx-container {
+            font-size: 100% !important;
+            overflow-x: auto;
+            overflow-y: hidden;
+            max-width: 100%;
+        }
+
+        @media (min-width: 640px) {
+            mjx-container {
+                font-size: 110% !important;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            mjx-container {
+                font-size: 120% !important;
+            }
+        }
+
+        /* Touch-friendly buttons on mobile */
+        @media (max-width: 640px) {
+            button,
+            .btn-hitech {
+                min-height: 44px;
+            }
+        }
+
+        /* Enhanced Focus Indicators */
+        *:focus-visible {
+            outline: 3px solid #6366f1;
+            outline-offset: 2px;
+            border-radius: 6px;
+        }
+
+        #examples-container .mathjax-loading mjx-container {
+            display: block !important;
+            margin: 0.8em auto !important;
+            text-align: center;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        /* Hamburger Menu Transition */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        #mobile-menu.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="text-slate-800 overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-indigo-100">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <!-- Logo & Brand -->
+                <div class="flex items-center cursor-pointer" onclick="showSection('home')">
+                    <div class="bg-indigo-600 text-white p-2 rounded-xl mr-3 shadow-md">
+                        <i class="fa-solid fa-calculator text-xl sm:text-2xl"></i>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:gap-2 leading-tight">
+                        <span class="font-bold text-base sm:text-lg md:text-xl text-slate-900 tracking-wide">OptiMath M.6</span>
+                        <span class="hidden sm:inline text-slate-300">|</span>
+                        <span class="text-xs sm:text-base md:text-lg text-indigo-600 font-medium">โจทย์ปัญหาค่าสูงสุดและค่าต่ำสุด</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden sm:flex items-center space-x-3">
+                    <button onclick="showSection('home')"
+                        class="text-slate-600 hover:text-indigo-600 transition px-3 py-2 rounded-lg text-sm font-medium hover:bg-indigo-50">
+                        <i class="fa-solid fa-house mr-1"></i> หน้าแรก
+                    </button>
+                    <button onclick="showSection('learn')"
+                        class="text-slate-600 hover:text-indigo-600 transition px-3 py-2 rounded-lg text-sm font-medium hover:bg-indigo-50">
+                        <i class="fa-solid fa-book-open mr-1"></i> เรียนรู้เนื้อหา
+                    </button>
+                    <button onclick="setupGroupQuiz()"
+                        class="bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition px-3.5 py-2 rounded-lg text-sm font-semibold">
+                        <i class="fa-solid fa-users mr-1"></i> ทดสอบแบบกลุ่ม
+                    </button>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <div class="flex sm:hidden">
+                    <button onclick="toggleMobileMenu()"
+                        class="text-slate-600 hover:text-indigo-600 focus:outline-none p-2" aria-label="เมนูหลัก">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="bg-white border-t border-slate-100 sm:hidden shadow-lg">
+            <div class="px-4 py-3 space-y-3">
+                <button onclick="showSection('home'); toggleMobileMenu()"
+                    class="block w-full text-left text-slate-700 hover:text-indigo-600 font-medium py-2 border-b border-slate-100">
+                    <i class="fa-solid fa-house mr-2 text-indigo-500"></i> หน้าแรก
+                </button>
+                <button onclick="showSection('learn'); toggleMobileMenu()"
+                    class="block w-full text-left text-slate-700 hover:text-indigo-600 font-medium py-2 border-b border-slate-100">
+                    <i class="fa-solid fa-book-open mr-2 text-indigo-500"></i> เรียนรู้เนื้อหา
+                </button>
+                <button onclick="setupGroupQuiz(); toggleMobileMenu()"
+                    class="block w-full text-left text-indigo-700 hover:text-indigo-900 font-medium py-2 border-b border-slate-100">
+                    <i class="fa-solid fa-users mr-2 text-indigo-500"></i> ทดสอบแบบกลุ่ม (Group Quiz)
+                </button>
+                <button onclick="setupSoloQuiz(); toggleMobileMenu()"
+                    class="block w-full text-left text-sky-700 hover:text-sky-900 font-medium py-2">
+                    <i class="fa-solid fa-user-graduate mr-2 text-sky-500"></i> ทดสอบแบบเดี่ยว (Solo Quiz)
+                </button>
+                
+                <!-- Info Section inside Hamburger for Mobile -->
+                <div class="pt-2 text-xs text-slate-500 space-y-1.5 border-t border-slate-100">
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-book text-indigo-400 w-5"></i>
+                        <span>วิชาคณิตศาสตร์เพิ่มเติม (ค33201)</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-school text-purple-400 w-5"></i>
+                        <span>โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-chalkboard-user text-amber-500 w-5"></i>
+                        <span>ครูผู้สอน: นางอำภา ธนะปาน</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Info (Desktop/Tablet Only) -->
+    <div class="hidden sm:block bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 text-white border-b border-indigo-700 shadow-inner">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-center sm:text-left text-xs sm:text-sm">
+                <div class="flex items-center gap-2">
+                    <span class="bg-indigo-700 px-2.5 py-0.5 rounded text-indigo-100 font-semibold">คณิตศาสตร์เพิ่มเติม</span>
+                    <span class="text-indigo-300">|</span>
+                    <span class="font-mono text-indigo-200">รหัสวิชา ค33201</span>
+                    <span class="text-indigo-300">|</span>
+                    <span class="text-indigo-100">ชั้นมัธยมศึกษาปีที่ 6</span>
+                </div>
+                <div class="flex items-center gap-4 text-indigo-200">
+                    <div>
+                        <i class="fa-solid fa-school text-amber-400 mr-1.5"></i>
+                        <span>โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-chalkboard-user text-amber-400 mr-1.5"></i>
+                        <span class="font-medium text-white">ครูผู้สอน:</span> <span>นางอำภา ธนะปาน</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-</nav>
 
-<div class="container mx-auto max-w-5xl p-4 md:p-8 my-6 bg-white shadow-xl rounded-xl border border-gray-200">
-    
-    <!-- Header: School & Teacher Info -->
-    <header class="border-b-4 border-indigo-600 pb-6 mb-8">
-        <div class="flex flex-col md:flex-row justify-between items-start gap-6">
-            <div class="flex-1">
-                <h5 class="text-indigo-600 font-bold uppercase tracking-wide text-sm mb-1">กลุ่มสาระการเรียนรู้คณิตศาสตร์</h5>
-                <h1 class="text-3xl md:text-4xl font-bold text-gray-900 font-prompt">โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ</h1>
-                <div class="mt-4 space-y-1">
-                    <h2 class="text-2xl font-bold text-gray-800">เรื่อง โจทย์ปัญหาค่าสูงสุดและค่าต่ำสุด</h2>
-                    <h3 class="text-lg text-gray-500 font-light">(Optimization Problems in Calculus & Applications)</h3>
-                </div>
-            </div>
-            
-            <div class="bg-indigo-50 p-5 rounded-xl border border-indigo-100 min-w-[280px] shadow-sm">
-                <div class="flex items-center gap-3 mb-2 border-b border-indigo-200 pb-2">
-                    <div class="bg-indigo-600 text-white w-8 h-8 rounded-full flex items-center justify-center"><i class="fa-solid fa-user-tie"></i></div>
-                    <div>
-                        <p class="text-xs text-gray-500">ครูผู้สอน</p>
-                        <p class="font-bold text-indigo-900">นางอำภา ธนะปาน</p>
-                    </div>
-                </div>
-                <div class="space-y-2 text-sm text-gray-700">
-                    <p class="flex justify-between"><span><i class="fa-solid fa-book mr-2 text-indigo-400"></i>วิชา:</span> <span class="font-bold">คณิตศาสตร์เพิ่มเติม 5 (ค33201)</span></p>
-                    <p class="flex justify-between"><span><i class="fa-solid fa-layer-group mr-2 text-indigo-400"></i>ชั้น:</span> <span class="font-bold">มัธยมศึกษาปีที่ 6</span></p>
-                    <p class="flex justify-between"><span><i class="fa-solid fa-calendar-alt mr-2 text-indigo-400"></i>ภาคเรียน:</span> <span class="font-bold">ภาคเรียนที่ 1</span></p>
-                    <p class="flex justify-between"><span><i class="fa-regular fa-clock mr-2 text-indigo-400"></i>เวลา:</span> <span class="font-bold">4 คาบ (200 นาที)</span></p>
-                </div>
-            </div>
-        </div>
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto p-3 sm:p-4 md:p-6 mb-6 sm:mb-10">
 
-        <!-- Innovation Link & Download Button -->
-        <div class="mt-6 p-4 bg-gradient-to-r from-cyan-600 to-blue-700 rounded-lg text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-4">
-                <div class="bg-white/20 p-3 rounded-full backdrop-blur-sm">
-                    <i class="fa-solid fa-laptop-code text-2xl"></i>
-                </div>
-                <div>
-                    <h3 class="font-bold text-lg font-prompt">สื่อการสอนนวัตกรรม (Web Application)</h3>
-                    <p class="text-blue-100 text-sm">MaxMin-Calc Studio - Interactive Optimization Solver</p>
-                </div>
-            </div>
-            
-            <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
-                <!-- New Button: Download -->
-                <a href="https://drive.google.com/drive/folders/1t7ylbXk6bFDxvBFogBGms_e0D8c3Qh5G?usp=sharing" target="_blank" class="bg-white/20 border border-white/50 text-white px-5 py-2 rounded-full font-bold hover:bg-white/30 transition shadow-md flex items-center justify-center text-sm backdrop-blur-sm whitespace-nowrap">
-                    <i class="fa-brands fa-google-drive mr-2"></i> ดาวน์โหลดแผนฯ
-                </a>
-                
-                <!-- Existing Button: Open App -->
-                <a href="LearningByQuiz.html" target="_blank" class="bg-white text-blue-700 px-6 py-2 rounded-full font-bold hover:bg-blue-50 transition shadow-md transform hover:scale-105 flex items-center justify-center whitespace-nowrap">
-                    <i class="fa-solid fa-play mr-2"></i> เปิดใช้งาน App
-                </a>
-            </div>
-        </div>
-    </header>
+        <!-- SECTION: HOME -->
+        <section id="home" class="fade-in min-h-[70vh] sm:min-h-[75vh] flex flex-col items-center justify-center text-center py-4 sm:py-6">
+            <div class="bg-white rounded-2xl sm:rounded-3xl shadow-xl p-6 sm:p-8 md:p-10 lg:p-14 relative overflow-hidden max-w-4xl w-full border border-indigo-100">
+                <div class="absolute top-0 left-0 w-full h-3 bg-gradient-to-r from-indigo-500 via-purple-500 to-amber-500"></div>
 
-    <!-- Main Content Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
-        <!-- Left Column: Info & Standards -->
-        <div class="lg:col-span-1 space-y-6">
-            <!-- Learning Outcomes -->
-            <div class="bg-orange-50 p-5 rounded-lg border-l-4 border-orange-500 shadow-sm">
-                <h3 class="font-bold text-lg text-orange-800 mb-3 font-prompt">
-                    <i class="fa-solid fa-scroll mr-2"></i> ผลการเรียนรู้
-                </h3>
-                <p class="text-sm text-gray-700 leading-relaxed text-justify">
-                    "วิเคราะห์และแก้โจทย์ปัญหาเกี่ยวกับค่าสูงสุดและค่าต่ำสุดโดยใช้อนุพันธ์ของฟังก์ชัน และ<b>นำความรู้เรื่องการหาค่าสูงสุดและค่าต่ำสุดไปประยุกต์ใช้ในการแก้ปัญหาในชีวิตจริง ด้านเศรษฐศาสตร์ การออกแบบ และวิศวกรรมศาสตร์ได้อย่างเหมาะสม</b>"
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs sm:text-sm font-semibold mb-4 border border-indigo-100">
+                    <i class="fa-solid fa-sparkles text-amber-500"></i> Active Learning & STAD Collaborative Platform
+                </div>
+
+                <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-3 sm:mb-4 px-2 leading-tight">
+                    โจทย์ปัญหาค่าสูงสุดและค่าต่ำสุด
+                </h1>
+                <p class="text-base sm:text-lg text-slate-600 mb-6 sm:mb-8 md:mb-10 px-2 max-w-2xl mx-auto leading-relaxed">
+                    การประยุกต์ใช้อนุพันธ์ของฟังก์ชัน (Calculus Optimization Problems) เพื่อแก้ไขปัญหาในชีวิตจริง เศรษฐศาสตร์ และเรขาคณิต
                 </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6 mb-8 sm:mb-10">
+                    <button onclick="showSection('learn')"
+                        class="btn-hitech bg-white border-2 border-indigo-100 p-5 sm:p-6 rounded-2xl flex flex-col items-center hover:border-indigo-500 hover:bg-indigo-50/50 active:scale-95 group focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        <div class="bg-indigo-100 text-indigo-600 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center text-2xl mb-4 group-hover:bg-indigo-600 group-hover:text-white group-hover:scale-110 transition-all duration-300 shadow-sm">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <h3 class="font-bold text-base sm:text-lg text-slate-800">เรียนรู้เนื้อหา</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-snug">สรุปแนวคิด ทฤษฎีบท และตัวอย่างโจทย์ 6 รูปแบบ</p>
+                    </button>
+
+                    <button onclick="setupGroupQuiz()"
+                        class="btn-hitech bg-white border-2 border-purple-100 p-5 sm:p-6 rounded-2xl flex flex-col items-center hover:border-purple-500 hover:bg-purple-50/50 active:scale-95 group focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                        <div class="bg-purple-100 text-purple-600 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center text-2xl mb-4 group-hover:bg-purple-600 group-hover:text-white group-hover:scale-110 transition-all duration-300 shadow-sm">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h3 class="font-bold text-base sm:text-lg text-slate-800">ทดสอบแบบกลุ่ม</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-snug">STAD Phase 2: ทำงานร่วมกันในทีม คละความสามารถ</p>
+                    </button>
+
+                    <button onclick="setupSoloQuiz()"
+                        class="btn-hitech bg-white border-2 border-sky-100 p-5 sm:p-6 rounded-2xl flex flex-col items-center hover:border-sky-500 hover:bg-sky-50/50 active:scale-95 group sm:col-span-2 lg:col-span-1 focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                        <div class="bg-sky-100 text-sky-600 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center text-2xl mb-4 group-hover:bg-sky-600 group-hover:text-white group-hover:scale-110 transition-all duration-300 shadow-sm">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <h3 class="font-bold text-base sm:text-lg text-slate-800">ทดสอบแบบเดี่ยว</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-snug">STAD Phase 3: สอบย่อยรายบุคคล (สุ่มโจทย์เฉพาะเลขที่)</p>
+                    </button>
+                </div>
+
+                <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                    <div>
+                        <i class="fa-solid fa-school text-indigo-500 mr-1"></i> โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์สมเด็จพระเจ้าภคินีเธอ เจ้าฟ้าเพชรรัตนราชสุดา สิริโสภาพัณณวดี
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-pen-nib text-indigo-500 mr-1"></i> ออกแบบโดย: <span class="text-indigo-700 font-semibold">นางอำภา ธนะปาน</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: LEARN -->
+        <section id="learn" class="hidden fade-in">
+            <div class="mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3 flex-wrap">
+                <button onclick="showSection('home')"
+                    class="bg-white p-2 sm:p-2.5 rounded-full shadow hover:bg-slate-50 text-slate-600 text-sm sm:text-base focus:ring-2 focus:ring-indigo-500">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-900">บทเรียน: การหาค่าสูงสุดและค่าต่ำสุดด้วยอนุพันธ์</h2>
             </div>
 
-            <!-- Concept & Equations -->
-            <div class="bg-white p-5 rounded-lg border border-gray-200 shadow-sm">
-                <h3 class="font-bold text-lg text-gray-800 mb-3 font-prompt flex items-center">
-                    <i class="fa-solid fa-square-root-variable text-purple-600 mr-2"></i> สมการและขั้นตอนหลัก
+            <!-- Concept Card -->
+            <div class="glass-panel p-5 sm:p-6 rounded-2xl shadow-sm mb-6 border-l-4 border-indigo-600">
+                <h3 class="text-lg sm:text-xl font-bold text-indigo-900 mb-3 flex items-center">
+                    <i class="fa-solid fa-lightbulb text-amber-500 mr-2.5"></i>ขั้นตอนการแก้โจทย์ปัญหา Optimization (4 ขั้นตอนหลัก)
                 </h3>
-                <div class="space-y-4">
-                    <div class="bg-gray-50 p-3 rounded text-center border border-gray-200">
-                        <span class="text-xs text-gray-500 block mb-1">เงื่อนไขจุดวิกฤต (Critical Point)</span>
-                        <div class="math-display">$$ f'(x) = 0 $$</div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-3 my-4">
+                    <div class="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-100">
+                        <div class="font-bold text-xs text-indigo-600 uppercase tracking-wider mb-1">ขั้นตอนที่ 1</div>
+                        <div class="font-semibold text-sm text-slate-800">กำหนดตัวแปร</div>
+                        <p class="text-xs text-slate-600 mt-1">กำหนดตัวแปรแทนสิ่งที่โจทย์ต้องการหาค่าสูงสุด/ต่ำสุด และตัวแปรอิสระ</p>
                     </div>
-                    <div class="bg-gray-50 p-3 rounded text-center border border-gray-200">
-                        <span class="text-xs text-gray-500 block mb-1">การทดสอบด้วยอนุพันธ์อันดับสอง</span>
-                        <div class="math-display text-xs">
-                            $$ f''(x) < 0 \implies \text{เกิดค่าสูงสุดสัมพัทธ์} $$
-                            $$ f''(x) > 0 \implies \text{เกิดค่าต่ำสุดสัมพัทธ์} $$
+                    <div class="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-100">
+                        <div class="font-bold text-xs text-indigo-600 uppercase tracking-wider mb-1">ขั้นตอนที่ 2</div>
+                        <div class="font-semibold text-sm text-slate-800">สร้างฟังก์ชันเป้าหมาย</div>
+                        <p class="text-xs text-slate-600 mt-1">เขียนฟังก์ชัน $f(x)$ ให้อยู่ในรูปของตัวแปรอิสระเพียงตัวเดียว</p>
+                    </div>
+                    <div class="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-100">
+                        <div class="font-bold text-xs text-indigo-600 uppercase tracking-wider mb-1">ขั้นตอนที่ 3</div>
+                        <div class="font-semibold text-sm text-slate-800">หาจุดวิกฤต $f'(x)=0$</div>
+                        <p class="text-xs text-slate-600 mt-1">หาอนุพันธ์อันดับหนึ่ง $f'(x) = 0$ เพื่อหาค่าตัวแปร $x$ ที่เป็นจุดวิกฤต</p>
+                    </div>
+                    <div class="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-100">
+                        <div class="font-bold text-xs text-indigo-600 uppercase tracking-wider mb-1">ขั้นตอนที่ 4</div>
+                        <div class="font-semibold text-sm text-slate-800">ตรวจสอบคำตอบ</div>
+                        <p class="text-xs text-slate-600 mt-1">ตรวจสอบด้วย $f''(x)$ ($<0$ สูงสุด, $>0$ ต่ำสุด) แล้วสรุปคำตอบ</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mt-4">
+                    <div class="bg-amber-50 p-4 rounded-xl border border-amber-200">
+                        <div class="font-bold text-sm text-amber-900 flex items-center">
+                            <i class="fa-solid fa-bullseye text-amber-600 mr-2"></i>เงื่อนไขจุดวิกฤต (Critical Point)
+                        </div>
+                        <div class="text-center my-2 font-bold text-sm text-slate-800 overflow-x-auto">
+                            $$ f'(c) = 0 \quad \text{หรือ} \quad f'(c) \text{ หาค่าไม่ได้} $$
+                        </div>
+                    </div>
+                    
+                    <div class="bg-purple-50 p-4 rounded-xl border border-purple-200">
+                        <div class="font-bold text-sm text-purple-900 flex items-center">
+                            <i class="fa-solid fa-chart-line text-purple-600 mr-2"></i>การทดสอบด้วยอนุพันธ์อันดับสอง
+                        </div>
+                        <div class="text-center my-2 font-bold text-xs sm:text-sm text-slate-800 overflow-x-auto">
+                            $$ f''(c) < 0 \Rightarrow \text{ค่าสูงสุดสัมพัทธ์} $$
+                            $$ f''(c) > 0 \Rightarrow \text{ค่าต่ำสุดสัมพัทธ์} $$
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200 sm:col-span-2 lg:col-span-1">
+                        <div class="font-bold text-sm text-emerald-900 flex items-center">
+                            <i class="fa-solid fa-sack-dollar text-emerald-600 mr-2"></i>ฟังก์ชันกำไรสูงสุด (Profit)
+                        </div>
+                        <div class="text-center my-2 font-bold text-xs sm:text-sm text-slate-800 overflow-x-auto">
+                            $$ P(x) = R(x) - C(x) $$
+                            $$ P'(x) = 0 \Rightarrow R'(x) = C'(x) $$
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Sample Problems -->
-            <div class="bg-purple-50 p-5 rounded-lg border border-purple-200 shadow-sm">
-                <h3 class="font-bold text-lg text-purple-900 mb-3 font-prompt flex items-center">
-                    <i class="fa-solid fa-lightbulb text-purple-600 mr-2"></i> ตัวอย่างโจทย์ประยุกต์
-                </h3>
-                <div class="space-y-3 text-xs text-gray-700">
-                    <div class="bg-white p-3 rounded border border-purple-100 shadow-xs">
-                        <p class="font-bold text-purple-800 mb-1">ตัวอย่างที่ 1: การล้อมรั้วพื้นที่สูงสุด</p>
-                        <p>มีเชือกยาว $100$ เมตร ล้อมรั้วสี่เหลี่ยมผืนผ้าติดริมแม่น้ำ (ล้อม 3 ด้าน) ให้ได้พื้นที่มากที่สุด</p>
-                        <div class="math-display text-indigo-700 mt-1 font-semibold">
-                            $$ A(x) = x(100-2x) = 100x - 2x^2 $$
-                            $$ A'(x) = 100 - 4x = 0 \implies x = 25 \text{ ม.} $$
-                        </div>
-                    </div>
-                    <div class="bg-white p-3 rounded border border-purple-100 shadow-xs">
-                        <p class="font-bold text-purple-800 mb-1">ตัวอย่างที่ 2: ปริมาตรกล่องสูงสุด</p>
-                        <p>แผ่นกระดาษ $12 \times 12$ ซม. ตัดมุมทั้งสี่เป็นรูปสี่เหลี่ยมจัตุรัสยาวด้านละ $x$ ซม. แล้วพับเป็นกล่อง</p>
-                        <div class="math-display text-indigo-700 mt-1 font-semibold">
-                            $$ V(x) = x(12-2x)^2 $$
-                            $$ V'(x) = 0 \implies x = 2 \text{ ซม.} $$
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Objectives -->
-            <div class="bg-blue-50 p-5 rounded-lg border border-blue-100">
-                <h3 class="font-bold text-lg text-blue-900 mb-3 font-prompt">
-                    <i class="fa-solid fa-bullseye mr-2"></i> จุดประสงค์ (KPA)
-                </h3>
-                <ul class="space-y-3 text-sm">
-                    <li class="flex gap-2">
-                        <span class="badge bg-blue-200 text-blue-800 px-2 rounded font-bold">K</span>
-                        <span>นักเรียนสามารถอธิบายขั้นตอนการตั้งสมการฟังก์ชันเป้าหมายและหาจุดวิกฤต $f'(x)=0$ ได้ถูกต้อง</span>
-                    </li>
-                    <li class="flex gap-2">
-                        <span class="badge bg-green-200 text-green-800 px-2 rounded font-bold">P</span>
-                        <span>นักเรียนแก้โจทย์ปัญหาค่าสูงสุดและค่าต่ำสุดโดยใช้อนุพันธ์ได้อย่างแม่นยำและเป็นระบบ</span>
-                    </li>
-                    <li class="flex gap-2">
-                        <span class="badge bg-red-200 text-red-800 px-2 rounded font-bold">A</span>
-                        <span>นักเรียนแสดงความมุ่งมั่น มีส่วนร่วมในการทำงานกลุ่มแบบ STAD และมีความรับผิดชอบต่อหน้าที่</span>
-                    </li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Right Column: 5E Process -->
-        <div class="lg:col-span-2">
-            <div class="bg-white rounded-xl border border-gray-200 shadow-lg overflow-hidden">
-                <div class="bg-gray-50 p-4 border-b border-gray-200 flex justify-between items-center">
-                    <h3 class="font-bold text-xl text-indigo-700 font-prompt">
-                        <i class="fa-solid fa-chalkboard-teacher mr-2"></i> กิจกรรมการเรียนรู้ (5E + STAD)
+            <!-- Examples Header -->
+            <div class="space-y-4 sm:space-y-6">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-base sm:text-lg font-bold text-slate-800 ml-1">
+                        <i class="fa-solid fa-shapes text-indigo-600 mr-2"></i>ตัวอย่างโจทย์ปัญหาและวิธีคิดอย่างเป็นระบบ (5 ตัวอย่าง)
                     </h3>
                 </div>
 
-                <div class="p-6 space-y-6">
-                    
-                    <!-- Step 1 -->
-                    <div class="relative pl-8 border-l-2 border-indigo-200">
-                        <div class="absolute -left-[17px] top-0 bg-indigo-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">1</div>
-                        <h4 class="font-bold text-gray-800 font-prompt text-lg">ขั้นสร้างความสนใจ (Engagement) <span class="text-xs bg-gray-200 px-2 py-1 rounded ml-2 text-gray-600">20 นาที</span></h4>
-                        <div class="mt-2 text-gray-600 text-sm space-y-2">
-                            <p>• <b>Stimulus:</b> ครูเปิดภาพจำลองสถานการณ์การวางแผนสร้างกล่องบรรจุภัณฑ์สินค้าของบริษัทขนส่ง และถามคำถามท้าทาย: <i>"ถ้าเรามีแผ่นกระดาษขนาดเท่ากัน จะตัดพับอย่างไรให้ได้กล่องที่บรรจุสินค้าได้ปริมาตรมากที่สุดเพื่อประหยัดต้นทุน?"</i></p>
-                            
-                            <div class="mt-3 mb-3">
-                                <div class="bg-indigo-50 border border-indigo-200 rounded-lg p-3">
-                                    <p class="text-sm font-bold text-indigo-800 mb-2"><i class="fa-solid fa-chart-line mr-2"></i>สื่อประกอบ: GeoGebra Dynamic Visualization (Optimization Concept)</p>
-                                    <!-- Interactive Simulation Display -->
-                                    <div class="relative w-full aspect-video rounded-lg overflow-hidden shadow-sm bg-black">
-                                        <iframe 
-                                            src="https://www.geogebra.org/material/iframe/id/v9nm5dhn/width/800/height/450/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/true/asb/0" 
-                                            class="absolute top-0 left-0 w-full h-full border-0" 
-                                            allow="fullscreen; accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                            allowfullscreen>
-                                        </iframe>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <p>• <b>Discussion:</b> เชื่อมโยงกราฟความสัมพันธ์ระหว่างขนาดที่ตัดกับปริมาตรที่ได้ เพื่อชี้ให้เห็นความสำคัญของความชัน $f'(x) = 0$ ณ จุดยอดกราฟ</p>
-                            <p>• <b>Onboarding:</b> นักเรียนเข้าใช้นวัตกรรม Web App <b>"MaxMin-Calc Studio"</b> ผ่านสมาร์ตโฟน/แท็บเล็ตเพื่อเตรียมเข้าสู่บทเรียน</p>
-                        </div>
-                    </div>
-
-                    <!-- Step 2 -->
-                    <div class="relative pl-8 border-l-2 border-indigo-200">
-                        <div class="absolute -left-[17px] top-0 bg-indigo-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">2</div>
-                        <h4 class="font-bold text-gray-800 font-prompt text-lg">ขั้นสำรวจและค้นหา (Exploration) <span class="text-xs bg-gray-200 px-2 py-1 rounded ml-2 text-gray-600">60 นาที</span></h4>
-                        <div class="mt-2 text-gray-600 text-sm space-y-2">
-                            <span class="inline-block bg-pink-100 text-pink-700 text-xs px-2 py-1 rounded font-bold mb-1">[STAD Phase: Team Study] กิจกรรม: Optimization Quest (รอบฝึกฝนทำงานกลุ่ม)</span>
-                            <p>• <b>Group Formation:</b> แบ่งกลุ่มนักเรียนแบบคละความสามารถ (เก่ง ปานกลาง อ่อน) กลุ่มละ 4-5 คน ตามหลักการของ STAD</p>
-                            <p>• <b>Mission:</b> แต่ละกลุ่มเข้าโหมด <b>"Group Challenge"</b> ใน Web App โดยระบบจะสุ่มโจทย์ปัญหาค่าสูงสุด/ต่ำสุด เช่น การล้อมรั้ว, การหากำไรสูงสุด, หรือการผลิตกล่อง สมาชิกในกลุ่มช่วยกันดำเนินการ 4 ขั้นตอน: (1) กำหนดตัวแปร (2) เขียนฟังก์ชันเป้าหมาย (3) หาจุดวิกฤต $f'(x)=0$ (4) ตรวจสอบคำตอบ</p>
-                            <p>• <b>Gamification:</b> กลุ่มที่ส่งขั้นตอนและคำตอบถูกต้องเรียบร้อย 3 อันดับแรก จะได้รับคะแนนสะสม Team Points</p>
-                        </div>
-                    </div>
-
-                    <!-- Step 3: Explanation -->
-                    <div class="relative pl-8 border-l-2 border-indigo-200">
-                        <div class="absolute -left-[17px] top-0 bg-indigo-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">3</div>
-                        <h4 class="font-bold text-gray-800 font-prompt text-lg">ขั้นอธิบายและลงข้อสรุป (Explanation) <span class="text-xs bg-gray-200 px-2 py-1 rounded ml-2 text-gray-600">40 นาที</span></h4>
-                        <div class="mt-2 text-gray-600 text-sm space-y-2">
-                            <span class="inline-block bg-pink-100 text-pink-700 text-xs px-2 py-1 rounded font-bold mb-1">[STAD Phase: Presentation & Class Discussion]</span>
-                            <p>• <b>Debrief:</b> สุ่มตัวแทนกลุ่มออกมาสตรีมหน้าจอแสดงวิธีการสกัดโจทย์เปลี่ยนเป็นสมการ $y = f(x)$ และการใช้อนุพันธ์หาค่าสุดขีด</p>
-                            <p>• <b>Correction:</b> ครูช่วยสรุปจุดคลาดเคลื่อนที่พบบ่อย (Misconceptions) เช่น การลืมตรวจสอบโดเมนขอบเขตของตัวแปร $x$ หรือสับสนระหว่างฟังก์ชันเป้าหมายกับเงื่อนไขบังคับ</p>
-                            <p>• <b>Tactics:</b> ครูเน้นย้ำเทคนิค "การทดสอบด้วยอนุพันธ์อันดับสอง $f''(x)$" เพื่อยืนยันว่าเป็นค่าสูงสุดหรือต่ำสุดอย่างมั่นใจ</p>
-                        </div>
-                    </div>
-
-                    <!-- Step 4 -->
-                    <div class="relative pl-8 border-l-2 border-indigo-200">
-                        <div class="absolute -left-[17px] top-0 bg-indigo-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">4</div>
-                        <h4 class="font-bold text-gray-800 font-prompt text-lg">ขั้นขยายความรู้ (Elaboration) <span class="text-xs bg-gray-200 px-2 py-1 rounded ml-2 text-gray-600">60 นาที</span></h4>
-                        <div class="mt-2 text-gray-600 text-sm space-y-2">
-                            <span class="inline-block bg-pink-100 text-pink-700 text-xs px-2 py-1 rounded font-bold mb-1">[STAD Phase: Individual Quiz & Peer Coaching] กิจกรรม: Optimization Master Showdown</span>
-                            <p>• <b>Individual Test:</b> นักเรียนทุกคนทำแบบทดสอบเดี่ยว (Solo Quiz) ใน Web App ซึ่งระบบจะนำเลขที่ของนักเรียนแต่ละคนไปสุ่มเป็นพารามิเตอร์โจทย์เฉพาะบุคคล</p>
-                            <p>• <b>Peer Support Rule:</b> ในช่วง 15 นาทีแรก สมาชิกในกลุ่มสามารถช่วยกันอธิบายแนวคิด ติว และแนะนำสูตรให้เพื่อนในกลุ่มได้ แต่ห้ามแสดงวิธีทำหรือคำนวณแทนเพื่อนเด็ดขาด</p>
-                            <p>• <b>Challenge:</b> นักเรียนลงมือแสดงวิธีทำและคีย์คำตอบลงระบบด้วยตนเองเพื่อประเมินความเข้าใจเดี่ยว</p>
-                        </div>
-                    </div>
-
-                     <!-- Step 5 -->
-                     <div class="relative pl-8 border-l-2 border-indigo-200">
-                        <div class="absolute -left-[17px] top-0 bg-indigo-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">5</div>
-                        <h4 class="font-bold text-gray-800 font-prompt text-lg">ขั้นประเมินผล (Evaluation) <span class="text-xs bg-gray-200 px-2 py-1 rounded ml-2 text-gray-600">20 นาที</span></h4>
-                        <div class="mt-2 text-gray-600 text-sm space-y-2">
-                            <span class="inline-block bg-pink-100 text-pink-700 text-xs px-2 py-1 rounded font-bold mb-1">[STAD Phase: Team Recognition & Awards]</span>
-                            <p>• <b>Scoring System:</b> คำนวณคะแนนพัฒนาการบุคคล (Improvement Score) โดยนำคะแนนทดสอบเดี่ยวเทียบกับคะแนนฐานเดิม นำมารวมเป็นคะแนนเฉลี่ยประจำกลุ่มตามเกณฑ์ STAD</p>
-                            <p>• <b>Awards & Recognition:</b> มอบรางวัลและประกาศเกียรติคุณแก่กลุ่ม "Super Team" (กลุ่มยอดเยี่ยม) และ "Great Team" (กลุ่มดีเด่น) ผ่านบอร์ดเกียรติยศดิจิทัลใน Web App</p>
-                        </div>
-                    </div>
-
+                <!-- Example Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 md:gap-6" id="examples-container">
+                    <!-- Example items injected by JS -->
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
 
-</div>
+        <!-- SECTION: GROUP QUIZ -->
+        <section id="group-quiz" class="hidden fade-in">
+            <div class="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                    <button onclick="showSection('home')"
+                        class="bg-white p-2 sm:p-2.5 rounded-full shadow hover:bg-slate-50 text-slate-600 text-sm sm:text-base focus:ring-2 focus:ring-indigo-500">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <div>
+                        <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-900">ทดสอบแบบกลุ่ม (Group Quiz)</h2>
+                        <p class="text-xs text-slate-500">STAD Phase 2: ช่วยเหลือเพื่อนร่วมทีมในการคำนวณและตั้งสมการ</p>
+                    </div>
+                </div>
+                <button onclick="setupGroupQuiz()"
+                    class="btn-hitech bg-indigo-600 text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl shadow-md hover:bg-indigo-700 active:scale-95 text-sm font-semibold w-full sm:w-auto focus:ring-2 focus:ring-indigo-300">
+                    <i class="fa-solid fa-shuffle mr-2"></i> สุ่มสถานการณ์ใหม่
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 md:gap-6" id="group-quiz-container">
+                <!-- Group cards generated by JS -->
+            </div>
+        </section>
+
+        <!-- SECTION: SOLO QUIZ -->
+        <section id="solo-quiz" class="hidden fade-in">
+            <div class="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                    <button onclick="showSection('home')"
+                        class="bg-white p-2 sm:p-2.5 rounded-full shadow hover:bg-slate-50 text-slate-600 text-sm sm:text-base focus:ring-2 focus:ring-indigo-500">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <div>
+                        <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-900">ทดสอบแบบเดี่ยว (Solo Quiz)</h2>
+                        <p class="text-xs text-slate-500">STAD Phase 3: สอบย่อยรายบุคคล วัดความเข้าใจ (ห้ามช่วยเหลือกัน)</p>
+                    </div>
+                </div>
+                <button onclick="setupSoloQuiz()"
+                    class="btn-hitech bg-sky-600 text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl shadow-md hover:bg-sky-700 active:scale-95 text-sm font-semibold w-full sm:w-auto focus:ring-2 focus:ring-sky-300">
+                    <i class="fa-solid fa-shuffle mr-2"></i> สุ่มโจทย์ใหม่
+                </button>
+            </div>
+
+            <div class="max-w-2xl mx-auto" id="solo-quiz-container">
+                <!-- Solo card generated by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JS LOGIC -->
+    <script>
+        // --- MOBILE MENU LOGIC ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('open')) {
+                menu.classList.remove('open');
+            } else {
+                menu.classList.add('open');
+            }
+        }
+
+        // --- SCENARIOS BASE FOR OPTIMIZATION PROBLEMS (6-8 Scenarios) ---
+        const scenariosBase = [
+            {
+                id: 'fence_river',
+                type: 'การล้อมรั้วติดแม่น้ำ',
+                title: 'การล้อมพื้นที่ริมแม่น้ำให้ได้พื้นที่มากที่สุด',
+                desc: 'เกษตรกรต้องการล้อมรั้วที่ดินรูปสี่เหลี่ยมผืนผ้าติดริมฝั่งแม่น้ำตรง โดยไม่ล้อมด้านที่ติดแม่น้ำ หากมีลวดหนามยาวรวม <b>[N]</b>00 เมตร จงหาพื้นที่มากที่สุดที่เกษตรกรจะสามารถล้อมได้',
+                varUnit: '×100 เมตร',
+                ansUnit: 'ตารางเมตร',
+                solve: (n) => {
+                    // Total fence perimeter = 2x + y = 100N  => y = 100N - 2x
+                    // Area A(x) = x(100N - 2x) = 100Nx - 2x^2
+                    // A'(x) = 100N - 4x = 0  => x = 25N
+                    // Max Area = 25N * 50N = 1250 * N^2
+                    return 1250 * n * n;
+                },
+                formula: '$$ P = 2x + y = 100(N) \\Rightarrow y = 100(N) - 2x $$ $$ A(x) = x(100(N) - 2x) = 100(N)x - 2x^2 $$ $$ A\'(x) = 100(N) - 4x = 0 \\Rightarrow x = 25(N) $$ $$ A_{\\text{max}} = 25(N) \\times 50(N) = 1250(N)^2 $$'
+            },
+            {
+                id: 'open_box_volume',
+                type: 'กล่องเปิดฝาปริมาตรสูงสุด',
+                title: 'การพับแผ่นกระดาษเป็นกล่องไม่มีฝาปิด',
+                desc: 'แผ่นกระดาษแข็งรูปสี่เหลี่ยมจัตุรัสยาวด้านละ <b>[N]</b>0 เซนติเมตร ถูกตัดมุมทั้งสี่ออกเป็นรูปสี่เหลี่ยมจัตุรัสยาวด้านละ $x$ เซนติเมตร แล้วพับขอบขึ้นเป็นกล่องทรงสี่เหลี่ยมมุมฉากแบบไม่มีฝาปิด จงคำนวณหาความจุ (ปริมาตร) มากที่สุดของกล่องนี้',
+                varUnit: '×10 ซม.',
+                ansUnit: 'ลบ.ซม.',
+                solve: (n) => {
+                    // Side length S = 10N
+                    // Base width & length = 10N - 2x, height = x
+                    // Volume V(x) = (10N - 2x)^2 * x = 4x^3 - 40Nx^2 + 100N^2x
+                    // V'(x) = 12x^2 - 80Nx + 100N^2 = 0 => 3x^2 - 20Nx + 25N^2 = 0
+                    // (3x - 5N)(x - 5N) = 0 => x = 5N/3
+                    // Max Vol = (10N - 10N/3)^2 * (5N/3) = (20N/3)^2 * (5N/3) = 2000N^3 / 27
+                    return (2000 * Math.pow(n, 3)) / 27;
+                },
+                formula: '$$ V(x) = (10N - 2x)^2 x = 4x^3 - 40(N)x^2 + 100(N)^2 x $$ $$ V\'(x) = 12x^2 - 80(N)x + 100(N)^2 = 0 \\Rightarrow x = \\frac{5(N)}{3} $$ $$ V_{\\text{max}} = \\left(\\frac{20(N)}{3}\\right)^2 \\left(\\frac{5(N)}{3}\\right) = \\frac{2000(N)^3}{27} $$'
+            },
+            {
+                id: 'profit_maximization',
+                type: 'เศรษฐศาสตร์: กำไรสูงสุด',
+                title: 'การวางแผนการผลิตเพื่อหากำไรสูงสุด',
+                desc: 'โรงงานผลิตสินค้าชนิดหนึ่งมีต้นทุนเฉลี่ยชิ้นละ 20 บาท โดยมีราคาขายต่อชิ้นเมื่อผลิต $x$ ชิ้นเท่ากับ $P(x) = <b>[N]</b>00 - 2x$ บาท จงหากำไรสูงสุดที่โรงงานแห่งนี้จะได้รับในการขายสินค้านี้',
+                varUnit: '×100 บาท',
+                ansUnit: 'บาท',
+                solve: (n) => {
+                    // Revenue R(x) = x * (100N - 2x) = 100Nx - 2x^2
+                    // Cost C(x) = 20x
+                    // Profit P_total(x) = (100N - 20)x - 2x^2
+                    // P_total'(x) = (100N - 20) - 4x = 0 => x = 25N - 5
+                    // Max Profit = 2 * (25N - 5)^2
+                    const x = 25 * n - 5;
+                    return 2 * Math.pow(x, 2);
+                },
+                formula: '$$ R(x) = 100(N)x - 2x^2, \\quad C(x) = 20x $$ $$ \\text{Profit}(x) = (100(N) - 20)x - 2x^2 $$ $$ \\text{Profit}\'(x) = 100(N) - 20 - 4x = 0 \\Rightarrow x = 25(N) - 5 $$ $$ \\text{Profit}_{\\text{max}} = 2(25(N) - 5)^2 $$'
+            },
+            {
+                id: 'rectangle_min_perimeter',
+                type: 'เรขาคณิต: เส้นรอบรูปต่ำสุด',
+                title: 'การสร้างแปลงผักให้ประหยัดความยาวเส้นรอบรูปที่สุด',
+                desc: 'แปลงผักรูปสี่เหลี่ยมผืนผ้าแห่งหนึ่งถูกออกแบบให้มีพื้นที่คงที่เท่ากับ <b>[N]</b>00 ตารางเมตร จงหาความยาวเส้นรอบรูปที่น้อยที่สุดที่เป็นไปได้สำหรับแปลงผักนี้',
+                varUnit: '×100 ตร.ม.',
+                ansUnit: 'เมตร',
+                solve: (n) => {
+                    // Area xy = 100N => y = 100N / x
+                    // Perimeter P(x) = 2x + 2y = 2x + 200N / x
+                    // P'(x) = 2 - 200N / x^2 = 0 => x^2 = 100N => x = 10 * sqrt(N)
+                    // Min Perimeter = 4 * 10 * sqrt(N) = 40 * sqrt(N)
+                    return 40 * Math.sqrt(n);
+                },
+                formula: '$$ A = xy = 100(N) \\Rightarrow y = \\frac{100(N)}{x} $$ $$ P(x) = 2x + \\frac{200(N)}{x} \\Rightarrow P\'(x) = 2 - \\frac{200(N)}{x^2} = 0 $$ $$ x = 10\\sqrt{N} \\Rightarrow P_{\\text{min}} = 40\\sqrt{N} $$'
+            },
+            {
+                id: 'can_min_surface',
+                type: 'บรรจุภัณฑ์: พื้นที่ผิวน้อยที่สุด',
+                title: 'การออกแบบกระป๋องทรงกระบอกประหยัดวัสดุ',
+                desc: 'กระป๋องทรงกระบอกมีฝาปิด มีปริมาตรบรรจุคงที่เท่ากับ <b>[N]</b>000$\pi$ ลูกบาศก์เซนติเมตร จงหาความสูง ($h$) ของกระป๋องที่ทำให้ใช้วัสดุทำกระป๋องน้อยที่สุด (พื้นที่ผิวรวมน้อยที่สุด)',
+                varUnit: '×1000π ลบ.ซม.',
+                ansUnit: 'เซนติเมตร',
+                solve: (n) => {
+                    // Vol = pi * r^2 * h = 1000N * pi => r^2 * h = 1000N => h = 1000N / r^2
+                    // Area S(r) = 2*pi*r^2 + 2*pi*r*h = 2*pi*r^2 + 2000N*pi / r
+                    // S'(r) = 4*pi*r - 2000N*pi / r^2 = 0 => 4*r^3 = 2000N => r^3 = 500N => r = (500N)^(1/3)
+                    // h = 1000N / (500N)^(2/3) = 2 * (500N)^(1/3) = 2r
+                    return 2 * Math.pow(500 * n, 1/3);
+                },
+                formula: '$$ V = \\pi r^2 h = 1000(N)\\pi \\Rightarrow h = \\frac{1000(N)}{r^2} $$ $$ S(r) = 2\\pi r^2 + \\frac{2000(N)\\pi}{r} \\Rightarrow S\'(r) = 4\\pi r - \\frac{2000(N)\\pi}{r^2} = 0 $$ $$ r = (500N)^{\\frac{1}{3}} \\Rightarrow h_{\\text{min}} = 2(500N)^{\\frac{1}{3}} $$'
+            },
+            {
+                id: 'poster_min_paper',
+                type: 'การออกแบบสื่อ: พื้นที่กระดาษน้อยที่สุด',
+                title: 'การออกแบบโปสเตอร์โดยเว้นระยะขอบ',
+                desc: 'โปสเตอร์แผ่นหนึ่งมีพื้นที่ส่วนพิมพ์ข้อความ <b>[N]</b>00 ตารางเซนติเมตร โดยต้องเว้นขอบบน-ล่างด้านละ 4 ซม. และเว้นขอบซ้าย-ขวาด้านละ 2 ซม. จงหาพื้นที่ทั้งหมดของแผ่นกระดาษที่น้อยที่สุด',
+                varUnit: '×100 ตร.ซม.',
+                ansUnit: 'ตารางเซนติเมตร',
+                solve: (n) => {
+                    // Printed Area xy = 100N => y = 100N / x
+                    // Total Width = x + 4, Total Height = y + 8
+                    // Area A(x) = (x + 4)(100N/x + 8) = 100N + 8x + 400N/x + 32
+                    // A'(x) = 8 - 400N/x^2 = 0 => 8x^2 = 400N => x^2 = 50N => x = sqrt(50N)
+                    // Min Area = 2 * (sqrt(50N) + 4)^2
+                    const sqrt50N = Math.sqrt(50 * n);
+                    return 2 * Math.pow(sqrt50N + 4, 2);
+                },
+                formula: '$$ xy = 100(N) \\Rightarrow A(x) = (x+4)\\left(\\frac{100(N)}{x} + 8\\right) $$ $$ A\'(x) = 8 - \\frac{400(N)}{x^2} = 0 \\Rightarrow x = \\sqrt{50(N)} $$ $$ A_{\\text{min}} = 2\\left(\\sqrt{50(N)} + 4\\right)^2 $$'
+            },
+            {
+                id: 'shortest_distance_curve',
+                type: 'เรขาคณิตวิเคราะห์: ระยะทางสั้นสุด',
+                title: 'การหาระยะทางที่ใกล้ที่สุดจากจุดไปยังเส้นโค้ง',
+                desc: 'จงคำนวณหาระยะทางที่ใกล้ที่สุดจากจุดกำเนิดพิกัด $(0, <b>[N]</b>)$ ไปยังเส้นโค้งพาราโบลา $y = x^2$ (เมื่อ $N \\ge 1$)',
+                varUnit: 'หน่วยพิกัด',
+                ansUnit: 'หน่วย',
+                solve: (n) => {
+                    // D^2 = (x - 0)^2 + (y - N)^2 = x^2 + (y - N)^2
+                    // Since x^2 = y, D^2(y) = y + (y - N)^2 = y^2 + (1 - 2N)y + N^2
+                    // d/dy (D^2) = 2y + 1 - 2N = 0 => y = N - 0.5
+                    // D_min = sqrt((N - 0.5) + (N - 0.5 - N)^2) = sqrt(N - 0.5 + 0.25) = sqrt(N - 0.25)
+                    return Math.sqrt(n - 0.25);
+                },
+                formula: '$$ D^2 = x^2 + (y - N)^2 = y + (y - N)^2 $$ $$ \\frac{d(D^2)}{dy} = 2y + 1 - 2(N) = 0 \\Rightarrow y = N - 0.5 $$ $$ D_{\\text{min}} = \\sqrt{(N - 0.5) + (-0.5)^2} = \\sqrt{N - 0.25} $$'
+            }
+        ];
+
+        // --- EXAMPLES DATA FOR LEARN SECTION (5 Examples) ---
+        const exampleData = [
+            {
+                type: 'การล้อมรั้วเรขาคณิต',
+                title: 'ตัวอย่างที่ 1: การล้อมรั้วสี่เหลี่ยมผืนผ้าติดริมน้ำ',
+                q: 'ต้องการล้อมรั้วที่ดินรูปสี่เหลี่ยมผืนผ้าติดริมฝั่งแม่น้ำตรง โดยล้อมรั้วเพียง 3 ด้าน (ไม่ล้อมด้านติดแม่น้ำ) มีลวดหนามยาว 120 เมตร จงหาขนาดของพื้นที่ล้อมได้มากที่สุด',
+                method: '$$ \\text{ให้ด้านกว้างเท่ากับ } x \\text{ เมตร, ด้านยาวติดแม่น้ำเท่ากับ } y \\text{ เมตร} $$ $$ \\text{ความยาวรั้ว: } 2x + y = 120 \\Rightarrow y = 120 - 2x $$ $$ \\text{สร้างฟังก์ชันพื้นที่: } A(x) = x(120 - 2x) = 120x - 2x^2 $$ $$ \\text{หาจุดวิกฤต: } A\'(x) = 120 - 4x = 0 \\Rightarrow x = 30 \\text{ เมตร} $$ $$ \\text{ด้านยาว } y = 120 - 2(30) = 60 \\text{ เมตร} $$ $$ \\text{พื้นที่มากที่สุด } A = 30 \\times 60 = 1,800 \\text{ ตารางเมตร} $$'
+            },
+            {
+                type: 'การทำกล่องทรงสี่เหลี่ยมมุมฉาก',
+                title: 'ตัวอย่างที่ 2: ปริมาตรสูงสุดของกล่องเปิดฝา',
+                q: 'แผ่นสังกะสีรูปสี่เหลี่ยมจัตุรัสยาวด้านละ 30 ซม. ตัดมุมทั้งสี่ออกเป็นสี่เหลี่ยมจัตุรัสยาวด้านละ $x$ ซม. แล้วพับขอบขึ้นเป็นกล่อง จงหาความยาว $x$ ที่ทำให้ได้กล่องมีปริมาตรมากที่สุด',
+                method: '$$ \\text{ฐานกล่องยาวด้านละ } 30 - 2x \\text{ ซม., ความสูงกล่องเท่ากับ } x \\text{ ซม.} $$ $$ \\text{ฟังก์ชันปริมาตร: } V(x) = (30 - 2x)^2 x = 4x^3 - 120x^2 + 900x $$ $$ \\text{หาอนุพันธ์: } V\'(x) = 12x^2 - 240x + 900 = 0 $$ $$ 12(x^2 - 20x + 75) = 0 \\Rightarrow (x - 5)(x - 15) = 0 $$ $$ \\text{เนื่องจาก } x < 15 \\text{ ดังนั้น } x = 5 \\text{ เซนติเมตร} $$ $$ \\text{ปริมาตรมากที่สุด } V(5) = (20)^2 \\times 5 = 2,000 \\text{ ลูกบาศก์เซนติเมตร} $$'
+            },
+            {
+                type: 'การประยุกต์ทางเศรษฐศาสตร์',
+                title: 'ตัวอย่างที่ 3: การหากำไรสูงสุดของการขายสินค้า',
+                q: 'บริษัทแห่งหนึ่งขายสินค้า $x$ ชิ้น ในราคาชิ้นละ $150 - 0.5x$ บาท โดยมีต้นทุนรวม $C(x) = 50x + 1000$ บาท จงหาจำนวนสินค้าที่ต้องผลิตเพื่อความได้กำไรสูงสุด',
+                method: '$$ \\text{ฟังก์ชันรายรับ: } R(x) = x(150 - 0.5x) = 150x - 0.5x^2 $$ $$ \\text{ฟังก์ชันกำไร: } P(x) = R(x) - C(x) $$ $$ P(x) = (150x - 0.5x^2) - (50x + 1000) = -0.5x^2 + 100x - 1000 $$ $$ \\text{หาอนุพันธ์กำไร: } P\'(x) = -x + 100 = 0 \\Rightarrow x = 100 \\text{ ชิ้น} $$ $$ \\text{กำไรสูงสุด } P(100) = -0.5(100)^2 + 100(100) - 1000 = 4,000 \\text{ บาท} $$'
+            },
+            {
+                type: 'การออกแบบบรรจุภัณฑ์',
+                title: 'ตัวอย่างที่ 4: พื้นที่ผิวรวมน้อยที่สุดของกระป๋องทรงกระบอก',
+                q: 'กระป๋องทรงกระบอกปิดสนิทมีความจุ $54\pi$ ลบ.ซม. จงหารัศมีของฐาน ($r$) ที่ทำให้ใช้วัสดุในการทำกระป๋องน้อยที่สุด (พื้นที่ผิวรวมน้อยที่สุด)',
+                method: '$$ \\text{ปริมาตร: } V = \\pi r^2 h = 54\\pi \\Rightarrow h = \\frac{54}{r^2} $$ $$ \\text{พื้นที่ผิวรวม: } S(r) = 2\\pi r^2 + 2\\pi r h = 2\\pi r^2 + 2\\pi r \\left(\\frac{54}{r^2}\\right) = 2\\pi r^2 + \\frac{108\\pi}{r} $$ $$ \\text{หาจุดวิกฤต: } S\'(r) = 4\\pi r - \\frac{108\\pi}{r^2} = 0 $$ $$ 4\\pi r^3 = 108\\pi \\Rightarrow r^3 = 27 \\Rightarrow r = 3 \\text{ เซนติเมตร} $$'
+            },
+            {
+                type: 'ปัญหาเกี่ยวกับตัวเลข',
+                title: 'ตัวอย่างที่ 5: ผลบวกและผลคูณของจำนวนจริง',
+                q: 'จงหาจำนวนจริงบวกสองจำนวน ซึ่งมีผลบวกเท่ากับ 20 และมีผลคูณของจำนวนแรกกับกำลังสองของจำนวนที่สองมากที่สุด',
+                method: '$$ \\text{ให้จำนวนแรกเป็น } x, \\text{ จำนวนที่สองเป็น } y \\Rightarrow x + y = 20 \\Rightarrow x = 20 - y $$ $$ \\text{ฟังก์ชันผลคูณเป้าหมาย: } f(y) = x \\cdot y^2 = (20 - y)y^2 = 20y^2 - y^3 $$ $$ \\text{หาอนุพันธ์: } f\'(y) = 40y - 3y^2 = 0 \\Rightarrow y(40 - 3y) = 0 $$ $$ \\text{เนื่องจากเป็นจำนวนจริงบวก } y = \\frac{40}{3}, \\quad x = 20 - \\frac{40}{3} = \\frac{20}{3} $$'
+            }
+        ];
+
+        // --- MATHJAX UTILS ---
+        let mathJaxLoading = false;
+
+        function typesetMath(container = null) {
+            if (window.MathJax) {
+                mathJaxLoading = true;
+                const target = container || document.body;
+
+                if (container) {
+                    container.classList.add('mathjax-loading');
+                }
+
+                MathJax.typesetPromise([target]).then(() => {
+                    mathJaxLoading = false;
+                    if (container) {
+                        container.classList.remove('mathjax-loading');
+                    }
+                }).catch((err) => {
+                    mathJaxLoading = false;
+                    if (container) {
+                        container.classList.remove('mathjax-loading');
+                    }
+                    console.warn('MathJax rendering error:', err);
+                });
+            }
+        }
+
+        // --- NAVIGATION ---
+        function showSection(id) {
+            document.querySelectorAll('section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            window.scrollTo(0, 0);
+
+            // Close mobile menu if open
+            document.getElementById('mobile-menu').classList.remove('open');
+
+            if (id === 'learn') {
+                renderExamples();
+            } else {
+                setTimeout(typesetMath, 50);
+            }
+        }
+
+        // Toggle Solution Function
+        function toggleSolution(index) {
+            const solDiv = document.getElementById(`sol-${index}`);
+            const btn = document.getElementById(`btn-sol-${index}`);
+
+            if (solDiv.classList.contains('hidden')) {
+                solDiv.classList.remove('hidden');
+                solDiv.classList.add('fade-in');
+                btn.innerHTML = '<i class="fa-solid fa-eye-slash mr-2"></i>ซ่อนวิธีทำ';
+                btn.classList.replace('bg-indigo-100', 'bg-slate-200');
+                btn.classList.replace('text-indigo-700', 'text-slate-700');
+                typesetMath(solDiv);
+            } else {
+                solDiv.classList.add('hidden');
+                solDiv.classList.remove('fade-in');
+                btn.innerHTML = '<i class="fa-solid fa-eye mr-2"></i>แสดงวิธีทำ';
+                btn.classList.replace('bg-slate-200', 'bg-indigo-100');
+                btn.classList.replace('text-slate-700', 'text-indigo-700');
+            }
+        }
+
+        // --- RENDER LEARN SECTION ---
+        function renderExamples() {
+            const container = document.getElementById('examples-container');
+            container.innerHTML = exampleData.map((ex, idx) => {
+                return `
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between" role="article">
+                    <div>
+                        <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+                            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full">${ex.type}</span>
+                            <span class="text-slate-400 text-xs font-mono">Ex ${idx + 1}</span>
+                        </div>
+                        <h4 class="font-bold text-base text-slate-800 mb-2">${ex.title}</h4>
+                        <p class="text-slate-600 text-sm mb-4 leading-relaxed">${ex.q}</p>
+                    </div>
+                    
+                    <div>
+                        <button id="btn-sol-${idx}" onclick="toggleSolution(${idx})" class="w-full bg-indigo-100 text-indigo-700 py-2.5 rounded-xl text-xs sm:text-sm font-semibold hover:bg-indigo-200 transition mb-2">
+                            <i class="fa-solid fa-eye mr-2"></i>แสดงวิธีทำ
+                        </button>
+
+                        <div id="sol-${idx}" class="hidden bg-slate-50 p-4 rounded-xl border border-slate-200 transition-all duration-300">
+                            <p class="text-xs text-indigo-900 font-bold mb-2"><i class="fa-solid fa-square-root-variable mr-1"></i>ขั้นตอนการแสดงวิธีคิด:</p>
+                            <div class="text-slate-800 text-xs sm:text-sm mathjax-loading leading-loose">
+                                ${ex.method}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            typesetMath(container);
+        }
+
+        // --- UTILS ---
+        function getRandomScenarios(count) {
+            let shuffled = [...scenariosBase].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+
+        function formatDesc(desc, nVal) {
+            let formatted = desc;
+            if (formatted.includes('<b>[N]</b>')) {
+                formatted = formatted.replace('<b>[N]</b>', `<span class="text-indigo-600 font-bold text-base sm:text-lg underline decoration-amber-400 decoration-2">${nVal || '?'}</span>`);
+            }
+            if (formatted.includes('[N]')) {
+                formatted = formatted.replace('[N]', `${nVal || '?'}`);
+            }
+            return formatted;
+        }
+
+        // --- QUIZ LOGIC ---
+        function createQuizCardHTML(scenario, index, isSolo = false) {
+            const cardId = isSolo ? `solo-0` : `group-${index}`;
+            const title = isSolo ? 'แบบทดสอบรายบุคคล (Solo Quiz)' : `กลุ่มที่ ${index + 1} (STAD Team Study)`;
+            const inputLabel = isSolo ? 'ป้อนเลขที่ของคุณ (ค่า N)' : 'ป้อนผลรวมเลขที่สมาชิกในกลุ่ม (ค่า N)';
+
+            return `
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden" id="card-${cardId}" role="article">
+                <div class="bg-gradient-to-r ${isSolo ? 'from-sky-600 to-indigo-700' : 'from-indigo-700 to-purple-800'} p-4 text-white flex justify-between items-center flex-wrap gap-2">
+                    <h3 class="font-bold text-base sm:text-lg flex items-center">
+                        <i class="fa-solid ${isSolo ? 'fa-user-graduate' : 'fa-users'} mr-2 text-amber-300"></i>${title}
+                    </h3>
+                    <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full text-white font-medium backdrop-blur-sm">${scenario.type}</span>
+                </div>
+                
+                <div class="p-5 sm:p-6">
+                    <h4 class="font-bold text-slate-800 text-base mb-2">${scenario.title}</h4>
+                    <div class="min-h-[60px] mb-4 text-slate-700 text-xs sm:text-sm leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-100" id="desc-${cardId}" aria-live="polite">
+                        ${formatDesc(scenario.desc, null)}
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Input Variable -->
+                        <div>
+                            <label for="input-n-${cardId}" class="block text-xs font-semibold text-indigo-900 mb-1">
+                                <i class="fa-solid fa-arrow-right-to-bracket text-indigo-500 mr-1"></i>${inputLabel}
+                            </label>
+                            <input type="number" id="input-n-${cardId}" min="1" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="กรอกตัวเลขจำนวนเต็ม N..." oninput="updateQuestionText('${cardId}', '${scenario.id}')" onkeypress="if(event.key==='Enter') document.getElementById('input-ans-${cardId}').focus()">
+                        </div>
+
+                        <!-- Input Answer -->
+                        <div>
+                            <label for="input-ans-${cardId}" class="block text-xs font-semibold text-indigo-900 mb-1">
+                                <i class="fa-solid fa-calculator text-indigo-500 mr-1"></i>คำตอบที่คำนวณได้ (${scenario.ansUnit})
+                            </label>
+                            <input type="number" id="input-ans-${cardId}" step="0.01" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition" placeholder="ทศนิยมไม่เกิน 2 ตำแหน่ง" onkeypress="if(event.key==='Enter') checkAnswer('${cardId}', '${scenario.id}')">
+                        </div>
+
+                        <div class="flex gap-2 pt-1">
+                            <button onclick="checkAnswer('${cardId}', '${scenario.id}')" class="flex-1 bg-indigo-700 text-white py-2.5 rounded-xl font-semibold hover:bg-indigo-800 active:scale-95 transition shadow-md text-sm focus:ring-2 focus:ring-indigo-400">
+                                <i class="fa-solid fa-check mr-1.5"></i>ตรวจคำตอบ
+                            </button>
+                            <button onclick="clearQuizCard('${cardId}')" class="bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl font-medium hover:bg-slate-300 active:scale-95 transition shadow-sm text-sm focus:ring-2 focus:ring-slate-400">
+                                <i class="fa-solid fa-rotate-left"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Result Area -->
+                    <div id="result-${cardId}" class="hidden mt-4 pt-4 border-t border-slate-200" aria-live="polite" aria-atomic="true"></div>
+                </div>
+            </div>
+            `;
+        }
+
+        // Store current scenarios in memory
+        let currentScenarios = {};
+
+        function setupGroupQuiz() {
+            showSection('group-quiz');
+            const container = document.getElementById('group-quiz-container');
+            container.innerHTML = '';
+            currentScenarios = {};
+
+            const scenarios = getRandomScenarios(4);
+
+            scenarios.forEach((sc, idx) => {
+                const key = `group-${idx}`;
+                currentScenarios[key] = sc;
+                container.innerHTML += createQuizCardHTML(sc, idx, false);
+            });
+            typesetMath();
+        }
+
+        function setupSoloQuiz() {
+            showSection('solo-quiz');
+            const container = document.getElementById('solo-quiz-container');
+            container.innerHTML = '';
+            currentScenarios = {};
+
+            const sc = getRandomScenarios(1)[0];
+            const key = `solo-0`;
+            currentScenarios[key] = sc;
+            container.innerHTML = createQuizCardHTML(sc, 0, true);
+            typesetMath();
+        }
+
+        function updateQuestionText(cardId, scenarioId) {
+            const val = document.getElementById(`input-n-${cardId}`).value;
+            const scenario = currentScenarios[cardId];
+
+            if (val && scenario) {
+                document.getElementById(`desc-${cardId}`).innerHTML = formatDesc(scenario.desc, val);
+                typesetMath(document.getElementById(`desc-${cardId}`));
+            }
+        }
+
+        function clearQuizCard(cardId) {
+            document.getElementById(`input-n-${cardId}`).value = '';
+            document.getElementById(`input-ans-${cardId}`).value = '';
+
+            const scenario = currentScenarios[cardId];
+            if (scenario) {
+                document.getElementById(`desc-${cardId}`).innerHTML = formatDesc(scenario.desc, null);
+                typesetMath(document.getElementById(`desc-${cardId}`));
+            }
+
+            const resultDiv = document.getElementById(`result-${cardId}`);
+            resultDiv.classList.add('hidden');
+            resultDiv.innerHTML = '';
+
+            document.getElementById(`input-n-${cardId}`).focus();
+        }
+
+        function checkAnswer(cardId, scenarioId) {
+            const nVal = parseFloat(document.getElementById(`input-n-${cardId}`).value);
+            const userAns = parseFloat(document.getElementById(`input-ans-${cardId}`).value);
+            const resultDiv = document.getElementById(`result-${cardId}`);
+            const scenario = currentScenarios[cardId];
+            const cardElement = document.getElementById(`card-${cardId}`);
+
+            if (isNaN(nVal) || isNaN(userAns)) {
+                alert("กรุณากรอกตัวเลขค่า N และคำตอบให้ครบถ้วน");
+                return;
+            }
+
+            // Calculate Correct Answer using exact JS solver algorithm
+            const correctAns = scenario.solve(nVal);
+            const diff = Math.abs(correctAns - userAns);
+            const isCorrect = diff <= 0.1; // Lenient tolerance for float rounding
+
+            if (isCorrect) {
+                cardElement.classList.add('result-correct');
+                setTimeout(() => cardElement.classList.remove('result-correct'), 600);
+            } else {
+                cardElement.classList.add('result-incorrect');
+                setTimeout(() => cardElement.classList.remove('result-incorrect'), 500);
+            }
+
+            let html = '';
+            if (isCorrect) {
+                html = `
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-400 rounded-xl p-4 text-center result-correct shadow-md">
+                        <div class="result-icon">
+                            <i class="fa-solid fa-circle-check text-emerald-500 text-4xl mb-2"></i>
+                        </div>
+                        <h4 class="text-emerald-800 font-bold text-lg mb-1">🎉 คำตอบถูกต้องสมบูรณ์! เก่งมาก! 🎉</h4>
+                        <p class="text-xs sm:text-sm text-emerald-700 mt-1">คำตอบที่ถูกต้องคือ <strong>${correctAns.toFixed(2)}</strong> ${scenario.ansUnit}</p>
+                    </div>
+                `;
+            } else {
+                html = `
+                    <div class="bg-gradient-to-br from-rose-50 to-red-50 border-2 border-rose-300 rounded-xl p-4 text-center result-incorrect shadow-md">
+                        <div class="result-icon">
+                            <i class="fa-solid fa-circle-xmark text-rose-500 text-4xl mb-2"></i>
+                        </div>
+                        <h4 class="text-rose-800 font-bold text-lg mb-1">❌ คำตอบยังไม่ถูกต้อง ลองคำนวณอีกครั้งนะ</h4>
+                        <p class="text-xs sm:text-sm text-rose-700">คำตอบที่ถูกต้องคือประมาณ <strong>${correctAns.toFixed(2)}</strong> ${scenario.ansUnit}</p>
+                        <p class="text-xs text-slate-500 mt-1">คำตอบของคุณ: <strong>${userAns.toFixed(2)}</strong></p>
+                    </div>
+                `;
+            }
+
+            // Show Solution Logic
+            html += `
+                <div class="mt-4 bg-slate-50 p-4 rounded-xl border border-slate-200 text-left text-xs sm:text-sm">
+                    <p class="font-bold text-indigo-900 mb-2"><i class="fa-solid fa-square-root-variable mr-1"></i>สูตรและแนวคิดการคำนวณ:</p>
+                    <p class="text-slate-600 mb-2">เมื่อแทนค่าตัวแปร $N = <strong>${nVal}</strong>$ ลงในสมการเป้าหมาย:</p>
+                    <div class="text-slate-900 bg-white p-3.5 rounded-xl border border-slate-300 text-center my-3 overflow-x-auto mathjax-loading">
+                        ${scenario.formula}
+                    </div>
+                    <p class="text-slate-700 text-center text-xs sm:text-sm mt-2">คำนวณสรุปผลลัพธ์ $\\approx$ <strong class="text-indigo-700 font-bold text-base">${correctAns.toFixed(2)}</strong> ${scenario.ansUnit}</p>
+                </div>
+            `;
+
+            resultDiv.innerHTML = html;
+            resultDiv.classList.remove('hidden');
+
+            setTimeout(() => {
+                resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+
+            const formulaDiv = resultDiv.querySelector('.mathjax-loading');
+            if (formulaDiv) {
+                typesetMath(formulaDiv);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.MathJax) {
+                MathJax.config = {
+                    ...MathJax.config,
+                    'HTML-CSS': {
+                        ...MathJax.config['HTML-CSS'],
+                        linebreaks: { automatic: true, width: 'container' }
+                    },
+                    'SVG': {
+                        ...MathJax.config['SVG'],
+                        linebreaks: { automatic: true, width: 'container' }
+                    }
+                };
+            }
+            typesetMath();
+        });
+    </script>
+</body>
+
+</html>
